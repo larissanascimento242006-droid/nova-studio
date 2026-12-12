@@ -78,10 +78,14 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   background: var(--noite-deep);
   display: grid;
   place-content: center;
-  gap: 2rem;
-  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
+  transition: transform 0.9s cubic-bezier(.77, 0, .18, 1), visibility 0.9s;
 }
-.preloader.is-done { opacity: 0; visibility: hidden; }
+.preloader.is-done { transform: translateY(-102%); visibility: hidden; }
+.preloader.is-done .preloader__intro {
+  transform: scale(1.6);
+  opacity: 0;
+  transition: transform 0.8s var(--ease-out), opacity 0.55s var(--ease-out);
+}
 .preloader__intro {
   width: min(58vw, 300px);
   height: auto;
@@ -106,6 +110,25 @@ body:not(.is-loaded) .nebula { opacity: 0; }
 .nova-intro .draw { will-change: transform, opacity; }
 @media (prefers-reduced-motion: reduce) {
   .nova-intro .burst, .nova-intro .flare { display: none; }
+}
+
+/* ---------- Flash de supernova na entrada ---------- */
+.nova-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(245,246,248,0.85), rgba(139,131,230,0.4) 38%, transparent 72%);
+}
+.nova-flash.is-boom { animation: nova-boom 0.9s var(--ease-out) forwards; }
+@keyframes nova-boom {
+  0% { opacity: 0; transform: scale(0.55); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-flash { display: none; }
 }
 
 /* ---------- Cursor ---------- */

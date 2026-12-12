@@ -6,6 +6,7 @@
 
   /* ---------- Preloader + entrada ---------- */
   const preloader = document.getElementById("preloader");
+  const novaFlash = document.getElementById("novaFlash");
   const enterSite = () => {
     preloader.classList.add("is-done");
     document.body.classList.add("is-loaded");
@@ -19,7 +20,8 @@
     const finishIntro = () => {
       if (entered) return;
       entered = true;
-      setTimeout(enterSite, 200);
+      if (novaFlash) novaFlash.classList.add("is-boom");
+      setTimeout(enterSite, 250);
     };
     const playIntro = () => {
       if (!introSvg || typeof introSvg.animate !== "function" || typeof introSvg.getAnimations !== "function") {
@@ -31,19 +33,19 @@
       const q = (s) => [...introSvg.querySelectorAll(s)];
       const star = q(".star")[0], burst = q(".burst")[0], fh = q(".fh")[0], fv = q(".fv")[0];
 
-      A(star, [{ transform: "scale(0) rotate(-120deg)", opacity: 0 }, { transform: "scale(1) rotate(0)", opacity: 1 }], { delay: 2250, duration: 1000, easing: EASE.pop });
-      A(burst, [{ transform: "scale(.1)", opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "scale(1.5)", opacity: 0 }], { delay: 2350, duration: 1100 });
-      A(fh, [{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(1)", opacity: 1, offset: .35 }, { transform: "scaleX(1.1)", opacity: 0 }], { delay: 2350, duration: 1000 });
-      A(fv, [{ transform: "scaleY(0)", opacity: 0 }, { transform: "scaleY(1)", opacity: 1, offset: .35 }, { transform: "scaleY(1.1)", opacity: 0 }], { delay: 2350, duration: 1000 });
+      A(star, [{ transform: "scale(0) rotate(-120deg)", opacity: 0 }, { transform: "scale(1) rotate(0)", opacity: 1 }], { delay: 1250, duration: 550, easing: EASE.pop });
+      A(burst, [{ transform: "scale(.1)", opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "scale(1.5)", opacity: 0 }], { delay: 1300, duration: 600 });
+      A(fh, [{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(1)", opacity: 1, offset: .35 }, { transform: "scaleX(1.1)", opacity: 0 }], { delay: 1300, duration: 550 });
+      A(fv, [{ transform: "scaleY(0)", opacity: 0 }, { transform: "scaleY(1)", opacity: 1, offset: .35 }, { transform: "scaleY(1.1)", opacity: 0 }], { delay: 1300, duration: 550 });
 
       const D = q(".draw"), PEN = "cubic-bezier(.4,0,.25,1)";
-      [[0, 300, 520], [1, 650, 850], [2, 1450, 1000]].forEach(([i, delay, duration]) =>
+      [[0, 150, 290], [1, 350, 470], [2, 800, 550]].forEach(([i, delay, duration]) =>
         A(D[i], [{ strokeDashoffset: 1.04 }, { strokeDashoffset: 0 }], { delay, duration, easing: PEN }));
 
-      A(star, [{ transform: "scale(1)" }, { transform: "scale(1.14) rotate(8deg)" }, { transform: "scale(1)" }], { delay: 3500, duration: 800, easing: "ease-in-out", fill: "forwards" });
-      A(fh, [{ opacity: 0, transform: "scaleX(.2)" }, { opacity: .7, transform: "scaleX(.6)" }, { opacity: 0, transform: "scaleX(.8)" }], { delay: 3500, duration: 800, easing: "ease-in-out", fill: "forwards" });
+      A(star, [{ transform: "scale(1)" }, { transform: "scale(1.14) rotate(8deg)" }, { transform: "scale(1)" }], { delay: 1950, duration: 450, easing: "ease-in-out", fill: "forwards" });
+      A(fh, [{ opacity: 0, transform: "scaleX(.2)" }, { opacity: .7, transform: "scaleX(.6)" }, { opacity: 0, transform: "scaleX(.8)" }], { delay: 1950, duration: 450, easing: "ease-in-out", fill: "forwards" });
 
-      setTimeout(finishIntro, 4300);
+      setTimeout(finishIntro, 2400);
     };
     playIntro();
     setTimeout(enterSite, 7000);

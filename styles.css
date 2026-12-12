@@ -129,14 +129,14 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   z-index: 98;
 }
 
-/* ---------- Logomarca oficial (SVGs do brand book) ---------- */
+/* ---------- Logomarca oficial ---------- */
 .brand-mark {
   display: block;
-  height: 42px;
+  height: 44px;
   width: auto;
   filter: drop-shadow(0 0 16px rgba(139,131,230,0.3));
 }
-.brand-mark--lg { height: 56px; }
+.brand-mark--lg { height: 60px; }
 .brand-text { display: flex; flex-direction: column; gap: 0.22rem; }
 .brand-name {
   font-family: var(--font-display);
@@ -162,25 +162,6 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   z-index: 92;
   transition: transform 0.3s var(--ease-out);
 }
-
-.brand-showcase {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.4rem;
-  margin-top: 3.5rem;
-}
-.brand-showcase__tile {
-  border-radius: 1.4rem;
-  overflow: hidden;
-  border: 1px solid rgba(139,131,230,0.16);
-  margin: 0;
-  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
-}
-.brand-showcase__tile:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 30px 60px -30px rgba(91,75,232,0.55);
-}
-.brand-showcase__tile img { width: 100%; height: auto; display: block; }
 
 /* ---------- Header ---------- */
 .header {
@@ -653,9 +634,8 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 }
 @media (max-width: 720px) {
   .burger { display: flex; }
-  .brand-showcase { grid-template-columns: 1fr; }
-  .brand-mark { height: 34px; }
-  .brand-mark--lg { height: 44px; }
+  .brand-mark { height: 36px; }
+  .brand-mark--lg { height: 46px; }
   .brand-tag { font-size: 0.36rem; }
   .nav {
     position: fixed;

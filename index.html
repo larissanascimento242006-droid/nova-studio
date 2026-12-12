@@ -7,9 +7,9 @@
   <meta name="description" content="NOVA STUDIO — estúdio de design de marcas, produtos digitais e experiências. Design nascido no escuro, feito para brilhar." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151A32'/%3E%3Cpath d='M16 6l2.6 6.8L25 15l-6.4 2.2L16 24l-2.6-6.8L7 15l6.4-2.2z' fill='%238B83E6'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23382B72'/%3E%3Cpath d='M24 8 L27.5 20.5 L40 24 L27.5 27.5 L24 40 L20.5 27.5 L8 24 L20.5 20.5 Z' fill='%23F5F6F8' transform='rotate(45 24 24)'/%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -38,11 +38,14 @@
   <div class="nebula nebula--3" aria-hidden="true"></div>
 
   <header class="header" id="header">
-    <a href="#hero" class="header__logo" data-magnetic>
-      <svg viewBox="0 0 24 24" class="header__star" aria-hidden="true">
-        <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/>
-      </svg>
-      NOVA<span class="header__studio">STUDIO</span>
+    <a href="#hero" class="header__logo brand" data-magnetic aria-label="NOVA STUDIO — início">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#382B72"/><path d="M24 8 L27.5 20.5 L40 24 L27.5 27.5 L24 40 L20.5 27.5 L8 24 L20.5 20.5 Z" fill="#F5F6F8" transform="rotate(45 24 24)"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">NOVA<em>STUDIO</em></span>
+        <span class="brand__tag">CRIATIVIDADE SEM LIMITES</span>
+      </span>
     </a>
     <nav class="nav" id="nav" aria-label="Navegação principal">
       <a href="#servicos" class="nav__link" data-nav>Serviços</a>
@@ -248,6 +251,33 @@
           <span>Awwwards SOTD ×3</span><span>CSS Design Awards</span><span>Behance Featured</span><span>Étoile de Bronze</span>
         </div>
       </div>
+
+      <div class="brand-showcase" data-reveal>
+        <figure class="brand-showcase__tile brand-showcase__tile--dark">
+          <span class="brand brand--lg">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#382B72"/><path d="M24 8 L27.5 20.5 L40 24 L27.5 27.5 L24 40 L20.5 27.5 L8 24 L20.5 20.5 Z" fill="#F5F6F8" transform="rotate(45 24 24)"/></svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">NOVA<em>STUDIO</em></span>
+              <span class="brand__tag">CRIATIVIDADE SEM LIMITES</span>
+            </span>
+          </span>
+          <figcaption class="mono">FUNDO ESCURO · #F5F6FB</figcaption>
+        </figure>
+        <figure class="brand-showcase__tile brand-showcase__tile--light">
+          <span class="brand brand--lg brand--mono">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#352B72"/><path d="M24 8 L27.5 20.5 L40 24 L27.5 27.5 L24 40 L20.5 27.5 L8 24 L20.5 20.5 Z" fill="#FFFFFF" transform="rotate(45 24 24)"/></svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">NOVA<em>STUDIO</em></span>
+              <span class="brand__tag">CRIATIVIDADE SEM LIMITES</span>
+            </span>
+          </span>
+          <figcaption class="mono">FUNDO CLARO · #352B72</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- ============ CONTATO ============ -->
@@ -282,9 +312,14 @@
   </main>
 
   <footer class="footer">
-    <a href="#hero" class="footer__logo" data-magnetic>
-      <svg viewBox="0 0 24 24" class="header__star" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/></svg>
-      NOVA STUDIO
+    <a href="#hero" class="footer__logo brand" data-magnetic aria-label="NOVA STUDIO — voltar ao topo">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#382B72"/><path d="M24 8 L27.5 20.5 L40 24 L27.5 27.5 L24 40 L20.5 27.5 L8 24 L20.5 20.5 Z" fill="#F5F6F8" transform="rotate(45 24 24)"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">NOVA<em>STUDIO</em></span>
+        <span class="brand__tag">CRIATIVIDADE SEM LIMITES</span>
+      </span>
     </a>
     <p class="footer__line mono">© 2025 NOVA STUDIO — DESIGN NASCIDO NO ESCURO</p>
     <div class="footer__social mono">

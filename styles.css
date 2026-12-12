@@ -502,6 +502,13 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 }
 .work__name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
 .work__meta { color: rgba(203,201,244,0.6); }
+.work__desc {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(245,246,248,0.55);
+  max-width: 46ch;
+}
 .work__arrow {
   position: absolute;
   top: 1.1rem; right: 1.1rem;

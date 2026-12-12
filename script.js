@@ -246,25 +246,151 @@
     });
   });
 
-  /* ---------- Form ---------- */
+  /* ---------- Pedidos — formulário em etapas ---------- */
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const name = (data.get("name") || "").toString().trim();
-    const email = (data.get("email") || "").toString().trim();
-    const message = (data.get("message") || "").toString().trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
-      status.textContent = "✕ Preencha nome, e-mail válido e mensagem.";
-      status.style.color = "#f0a3a3";
-      return;
+  const panels = [...form.querySelectorAll(".wiz__panel")];
+  const stepLabel = document.getElementById("wizStepLabel");
+  const pct = document.getElementById("wizPct");
+  const bar = document.getElementById("wizBar");
+  const btnNext = document.getElementById("wizNext");
+  const btnBack = document.getElementById("wizBack");
+  const btnSend = document.getElementById("wizSend");
+  const totalSteps = panels.length;
+  let step = 1;
+
+  const val = (id) => (document.getElementById(id)?.value || "").trim();
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const chipsOn = (scope) => [...scope.querySelectorAll(".chip.is-on")].map((c) => c.textContent.trim());
+
+  form.querySelectorAll(".chips").forEach((group) => {
+    group.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      if (group.dataset.multi !== undefined) {
+        chip.classList.toggle("is-on");
+      } else {
+        const wasOn = chip.classList.contains("is-on");
+        group.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-on"));
+        if (!wasOn) chip.classList.add("is-on");
+        if (group.querySelector("[data-other]")) {
+          const otherWrap = document.getElementById(group.querySelector("[data-other]").dataset.other);
+          if (otherWrap) otherWrap.hidden = !chip.classList.contains("is-on");
+        }
+      }
+      if (chip.dataset.sub) {
+        document.getElementById(chip.dataset.sub).hidden = !chip.classList.contains("is-on");
+      }
+      const err = chip.closest(".wiz__panel")?.querySelector("[data-err]");
+      if (err) err.hidden = true;
+    });
+  });
+
+  const paint = () => {
+    panels.forEach((p) => p.classList.toggle("is-active", +p.dataset.step === step));
+    stepLabel.textContent = "ETAPA 0" + step + " / 0" + totalSteps;
+    const progress = Math.round((step / totalSteps) * 100);
+    pct.textContent = progress + "%";
+    bar.style.width = progress + "%";
+    btnBack.hidden = step === 1;
+    btnNext.hidden = step === totalSteps;
+    btnSend.hidden = step !== totalSteps;
+  };
+
+  const showErr = (panel, msg) => {
+    const err = panel.querySelector("[data-err]");
+    if (err) { err.textContent = "✕ " + msg; err.hidden = false; }
+    return false;
+  };
+
+  const validate = (n) => {
+    const panel = form.querySelector('[data-step="' + n + '"]');
+    if (n === 1) {
+      if (chipsOn(document.getElementById("areasChips")).length === 0) {
+        return showErr(panel, "Escolha pelo menos uma área para continuar.");
+      }
     }
+    if (n === 2) {
+      if (!val("w-brand")) return showErr(panel, "Conte o nome da sua marca para continuar.");
+      const goal = chipsOn(document.getElementById("goalChips"));
+      const ident = chipsOn(document.getElementById("idChips"));
+      if (goal.length === 0 || ident.length === 0) {
+        return showErr(panel, "Escolha o objetivo principal e a opção de identidade visual.");
+      }
+    }
+    if (n === 5) {
+      if (!val("w-name")) return showErr(panel, "Precisamos do nome do responsável.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("w-email"))) return showErr(panel, "Precisamos de um e-mail válido.");
+      if (chipsOn(document.getElementById("channelChips")).length === 0) return showErr(panel, "Escolha o canal preferido para falarmos.");
+      if (!document.getElementById("w-privacy").checked) return showErr(panel, "É preciso ler e aceitar a política de privacidade.");
+    }
+    return true;
+  };
+
+  const buildSummary = () => {
+    const rows = [];
+    const line = (k, v) => { if (v && v.length) rows.push("<p><strong>" + k + ":</strong> " + esc(v) + "</p>"); };
+    const services = [];
+    ["subBranding", "subSocial", "subCreative"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el.hidden) services.push(...chipsOn(el));
+    });
+    line("Áreas", chipsOn(document.getElementById("areasChips")).join(", "));
+    line("Serviços", services.join(", "));
+    line("Marca", val("w-brand"));
+    line("Ramo de atuação", val("w-segment"));
+    line("Instagram ou site", val("w-insta"));
+    line("Sobre a empresa", val("w-desc"));
+    line("Público-alvo", val("w-public"));
+    const goal = chipsOn(document.getElementById("goalChips"));
+    line("Objetivo", goal.includes("Outro") && val("w-goal-input") ? "Outro — " + val("w-goal-input") : goal.join(", "));
+    line("Identidade visual", chipsOn(document.getElementById("idChips")).join(", "));
+    const p3 = form.querySelector('[data-step="3"]');
+    const g3 = [...p3.querySelectorAll(".chips")];
+    line("Tipo de projeto", chipsOn(g3[0]).join(", "));
+    line("Quantidade", chipsOn(g3[1]).join(", "));
+    line("Formatos", chipsOn(g3[2]).join(", "));
+    line("Estética", chipsOn(g3[3]).join(", "));
+    line("Referências", val("w-refs"));
+    line("Cores ou elementos obrigatórios", val("w-colors"));
+    line("Informações e observações", val("w-info"));
+    const g4 = [...form.querySelector('[data-step="4"]').querySelectorAll(".chips")];
+    line("Prazo", chipsOn(g4[0]).join(", "));
+    line("Investimento estimado", chipsOn(g4[1]).join(", "));
+    line("Contratação", chipsOn(g4[2]).join(", "));
+    document.getElementById("wizSummaryBody").innerHTML = rows.join("");
+    document.getElementById("wizSummary").hidden = false;
+  };
+
+  btnNext.addEventListener("click", () => {
+    if (!validate(step)) return;
+    if (step === 4) buildSummary();
+    step += 1;
+    paint();
+  });
+  btnBack.addEventListener("click", () => {
+    step = Math.max(1, step - 1);
+    paint();
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!validate(5)) return;
+    const channel = chipsOn(document.getElementById("channelChips")).join(", ");
+    const summaryText = document.getElementById("wizSummaryBody").innerText;
+    const body =
+      "Nome: " + val("w-name") + "\n" +
+      "E-mail: " + val("w-email") + "\n" +
+      "WhatsApp: " + (val("w-zap") || "-") + "\n" +
+      "Canal preferido: " + channel + "\n\n" +
+      summaryText;
     status.style.color = "var(--lavanda)";
-    status.textContent = "⟶ Transmitindo…";
+    status.textContent = "⟶ Preparando seu briefing…";
+    window.location.href = "mailto:ola@novastudio.design?subject=" +
+      encodeURIComponent("Briefing NOVA STUDIO — " + (val("w-brand") || "Nova marca")) +
+      "&body=" + encodeURIComponent(body);
     setTimeout(() => {
-      status.textContent = "✦ Sinal recebido! Respondemos em até 48h.";
-      form.reset();
-    }, 900);
+      status.textContent = "✦ Briefing pronto! Seu e-mail vai abrir com tudo preenchido — é só enviar.";
+    }, 700);
   });
 })();

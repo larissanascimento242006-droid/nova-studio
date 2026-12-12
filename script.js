@@ -1,0 +1,230 @@
+/* NOVA STUDIO — interações */
+(() => {
+  "use strict";
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Preloader ---------- */
+  const preloader = document.getElementById("preloader");
+  window.addEventListener("load", () => {
+    setTimeout(() => preloader.classList.add("is-done"), prefersReduced ? 0 : 500);
+  });
+  setTimeout(() => preloader.classList.add("is-done"), 3500);
+
+  /* ---------- Starfield ---------- */
+  const canvas = document.getElementById("starfield");
+  const ctx = canvas.getContext("2d");
+  let stars = [];
+  let shooting = [];
+  let w = 0, h = 0;
+
+  function resize() {
+    w = canvas.width = window.innerWidth * devicePixelRatio;
+    h = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+    const count = Math.min(260, Math.floor((window.innerWidth * window.innerHeight) / 6500));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: (Math.random() * 1.4 + 0.3) * devicePixelRatio,
+      base: Math.random() * 0.55 + 0.2,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.012 + 0.004,
+      drift: (Math.random() * 0.06 + 0.01) * devicePixelRatio,
+      hue: Math.random() > 0.82 ? "139,131,230" : "245,246,248"
+    }));
+  }
+
+  function spawnShootingStar() {
+    if (prefersReduced) return;
+    shooting.push({
+      x: Math.random() * w * 0.8,
+      y: Math.random() * h * 0.35,
+      len: (Math.random() * 90 + 60) * devicePixelRatio,
+      vx: (Math.random() * 5 + 6) * devicePixelRatio,
+      vy: (Math.random() * 2 + 1.4) * devicePixelRatio,
+      life: 1
+    });
+  }
+
+  let t = 0;
+  function draw() {
+    t += 1;
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      const tw = s.base + Math.sin(t * s.speed + s.phase) * 0.3;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${s.hue},${Math.max(0.05, tw)})`;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      s.x += s.drift;
+      if (s.x > w) s.x = 0;
+    }
+    shooting = shooting.filter(m => m.life > 0);
+    for (const m of shooting) {
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * (m.vy / m.vx));
+      grad.addColorStop(0, `rgba(203,201,244,${m.life})`);
+      grad.addColorStop(1, "rgba(203,201,244,0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.4 * devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.len, m.y - m.len * (m.vy / m.vx));
+      ctx.stroke();
+      m.x += m.vx;
+      m.y += m.vy;
+      m.life -= 0.012;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  if (!prefersReduced) {
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(draw);
+    setInterval(() => { if (Math.random() > 0.4) spawnShootingStar(); }, 4200);
+  } else {
+    resize();
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${s.hue},${s.base})`;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /* ---------- Cursor customizado ---------- */
+  const cursor = document.getElementById("cursor");
+  const dot = document.getElementById("cursorDot");
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let cx = -100, cy = -100, dx = -100, dy = -100;
+    window.addEventListener("mousemove", e => {
+      dx = e.clientX; dy = e.clientY;
+      dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%,-50%)`;
+    });
+    (function loop() {
+      cx += (dx - cx) * 0.16;
+      cy += (dy - cy) * 0.16;
+      cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll("a, button, .card, .work, input, textarea").forEach(el => {
+      el.addEventListener("mouseenter", () => cursor.classList.add("is-hover"));
+      el.addEventListener("mouseleave", () => cursor.classList.remove("is-hover"));
+    });
+  } else {
+    cursor.classList.add("is-hidden");
+    dot.classList.add("is-hidden");
+  }
+
+  /* ---------- Header + progresso ---------- */
+  const header = document.getElementById("header");
+  const progress = document.getElementById("progress");
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${(window.scrollY / max) * 100}%`;
+  }, { passive: true });
+
+  /* ---------- Menu mobile ---------- */
+  const burger = document.getElementById("burger");
+  const nav = document.getElementById("nav");
+  burger.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    burger.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("is-open");
+    burger.classList.remove("is-open");
+    burger.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-visible");
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  document.querySelectorAll("[data-reveal]").forEach((el, i) => {
+    el.style.setProperty("--d", `${(i % 4) * 90}ms`);
+    io.observe(el);
+  });
+
+  /* ---------- Contadores ---------- */
+  const counters = document.querySelectorAll("[data-count]");
+  const cio = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const el = e.target;
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const dur = 1600;
+      (function tick(now) {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+      cio.unobserve(el);
+    }
+  }, { threshold: 0.5 });
+  counters.forEach(c => cio.observe(c));
+
+  /* ---------- Tilt 3D nos cards ---------- */
+  document.querySelectorAll("[data-tilt]").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      if (prefersReduced) return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      card.style.transform = `perspective(900px) rotateY(${(px - 0.5) * 7}deg) rotateX(${(0.5 - py) * 7}deg)`;
+      card.style.setProperty("--mx", `${px * 100}%`);
+      card.style.setProperty("--my", `${py * 100}%`);
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(900px) rotateY(0) rotateX(0)";
+    });
+  });
+
+  /* ---------- Magnetic buttons ---------- */
+  document.querySelectorAll("[data-magnetic]").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      if (prefersReduced) return;
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "translate(0, 0)";
+    });
+  });
+
+  /* ---------- Form ---------- */
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = (data.get("name") || "").toString().trim();
+    const email = (data.get("email") || "").toString().trim();
+    const message = (data.get("message") || "").toString().trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+      status.textContent = "✕ Preencha nome, e-mail válido e mensagem.";
+      status.style.color = "#f0a3a3";
+      return;
+    }
+    status.style.color = "var(--lavanda)";
+    status.textContent = "⟶ Transmitindo…";
+    setTimeout(() => {
+      status.textContent = "✦ Sinal recebido! Respondemos em até 48h.";
+      form.reset();
+    }, 900);
+  });
+})();

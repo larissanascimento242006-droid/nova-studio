@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA STUDIO — Design que atravessa o cosmos</title>
+  <meta name="description" content="NOVA STUDIO — estúdio de design de marcas, produtos digitais e experiências. Design nascido no escuro, feito para brilhar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151A32'/%3E%3Cpath d='M16 6l2.6 6.8L25 15l-6.4 2.2L16 24l-2.6-6.8L7 15l6.4-2.2z' fill='%238B83E6'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__mark">
+      <svg viewBox="0 0 64 64" class="preloader__star" aria-hidden="true">
+        <path d="M32 4 L38 26 L60 32 L38 38 L32 60 L26 38 L4 32 L26 26 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="preloader__word">NOVA</span>
+    </div>
+    <div class="preloader__bar"><span></span></div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Starfield -->
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula--1" aria-hidden="true"></div>
+  <div class="nebula nebula--2" aria-hidden="true"></div>
+  <div class="nebula nebula--3" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a href="#hero" class="header__logo" data-magnetic>
+      <svg viewBox="0 0 24 24" class="header__star" aria-hidden="true">
+        <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/>
+      </svg>
+      NOVA<span class="header__studio">STUDIO</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#servicos" class="nav__link" data-nav>Serviços</a>
+      <a href="#trabalhos" class="nav__link" data-nav>Trabalhos</a>
+      <a href="#processo" class="nav__link" data-nav>Processo</a>
+      <a href="#sobre" class="nav__link" data-nav>Sobre</a>
+      <a href="#contato" class="btn btn--small nav__cta" data-magnetic><span>Iniciar projeto</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <p class="hero__kicker mono" data-reveal><span class="tick"></span> ESTÚDIO DE DESIGN · EST. 2019 · ÓRBITA TERRESTRE</p>
+      <h1 class="hero__title">
+        <span class="hero__line" data-reveal>Design nascido</span>
+        <span class="hero__line hero__line--flare" data-reveal>no <em class="flare">escuro<svg class="flare__burst" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M100 10v40M100 150v40M10 100h40M150 100h40M37 37l28 28M135 135l28 28M163 37l-28 28M65 135l-28 28"/></g></svg></em>,</span>
+        <span class="hero__line" data-reveal>feito para brilhar.</span>
+      </h1>
+      <p class="hero__sub" data-reveal>
+        Somos a NOVA — um estúdio de design que transforma marcas em supernovas.
+        Identidade, produto digital e experiências que as pessoas não esquecem.
+      </p>
+      <div class="hero__actions" data-reveal>
+        <a href="#trabalhos" class="btn btn--primary" data-magnetic><span>Ver trabalhos</span></a>
+        <a href="#contato" class="btn btn--ghost" data-magnetic><span>Falar com o estúdio</span></a>
+      </div>
+      <div class="hero__meta mono" data-reveal>
+        <div class="hero__meta-item"><strong data-count="142">0</strong><span>projetos em órbita</span></div>
+        <div class="hero__meta-item"><strong data-count="38">0</strong><span>marcas lançadas</span></div>
+        <div class="hero__meta-item"><strong data-count="12">0</strong><span>prêmios de design</span></div>
+      </div>
+      <a href="#servicos" class="hero__scroll mono" aria-label="Rolar para serviços">
+        SCROLL
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Identidade Visual <i>✦</i> Branding <i>✦</i> UI/UX <i>✦</i> Motion <i>✦</i> Web Design <i>✦</i> Direção de Arte <i>✦</i> Design Systems <i>✦</i> Embalagem <i>✦</i>&nbsp;</span>
+        <span>Identidade Visual <i>✦</i> Branding <i>✦</i> UI/UX <i>✦</i> Motion <i>✦</i> Web Design <i>✦</i> Direção de Arte <i>✦</i> Design Systems <i>✦</i> Embalagem <i>✦</i>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="section" id="servicos">
+      <div class="section__head">
+        <p class="section__tag mono" data-reveal>NOVA / 01 — SERVIÇOS</p>
+        <h2 class="section__title" data-reveal>Do primeiro <em>rascunho</em> ao <em>lançamento</em>.</h2>
+      </div>
+      <div class="cards">
+        <article class="card" data-tilt data-reveal>
+          <span class="card__num mono">01</span>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" fill="currentColor"/><ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 24 24)"/></svg>
+          </div>
+          <h3 class="card__title">Identidade &amp; Branding</h3>
+          <p class="card__text">Naming, logotipo, sistemas visuais e brand books. Marcas com gravidade própria — que atraem, prendem e permanecem.</p>
+          <ul class="card__list mono">
+            <li>Estratégia de marca</li><li>Sistema visual completo</li><li>Brand guidelines</li>
+          </ul>
+        </article>
+        <article class="card" data-tilt data-reveal>
+          <span class="card__num mono">02</span>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 26h32" stroke="currentColor" stroke-width="2"/><path d="M18 38h12M24 32v6" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3 class="card__title">Produto Digital</h3>
+          <p class="card__text">UI/UX, design systems e protótipos navegáveis para web e apps. Interfaces que funcionam como o universo: complexas por dentro, claras por fora.</p>
+          <ul class="card__list mono">
+            <li>UX research &amp; fluxos</li><li>Design systems</li><li>Protótipos de alta fidelidade</li>
+          </ul>
+        </article>
+        <article class="card" data-tilt data-reveal>
+          <span class="card__num mono">03</span>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 6l4.4 12.4L41 24l-12.6 5.6L24 42l-4.4-12.4L7 24l12.6-5.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="card__title">Motion &amp; Experiência</h3>
+          <p class="card__text">Animação, direção de arte e sites imersivos. Cada pixel em movimento conta a história da marca — e ninguém desvia o olhar.</p>
+          <ul class="card__list mono">
+            <li>Motion identity</li><li>Sites imersivos</li><li>Campanhas 360º</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TRABALHOS ============ -->
+    <section class="section" id="trabalhos">
+      <div class="section__head">
+        <p class="section__tag mono" data-reveal>NOVA / 02 — TRABALHOS</p>
+        <h2 class="section__title" data-reveal>Corpos celestes em <em>nosso catálogo</em>.</h2>
+      </div>
+      <div class="work-grid">
+        <a href="#contato" class="work" data-reveal>
+          <div class="work__media work__media--a">
+            <svg class="work__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><radialGradient id="ga" cx="50%" cy="42%"><stop offset="0%" stop-color="#CBC9F4"/><stop offset="45%" stop-color="#8B83E6"/><stop offset="100%" stop-color="#151A32"/></radialGradient></defs>
+              <rect width="400" height="300" fill="#151A32"/><circle cx="200" cy="126" r="86" fill="url(#ga)"/>
+              <g stroke="#CBC9F4" stroke-opacity=".35"><ellipse cx="200" cy="126" rx="150" ry="42" fill="none" transform="rotate(-18 200 126)"/><ellipse cx="200" cy="126" rx="120" ry="30" fill="none" transform="rotate(-18 200 126)"/></g>
+            </svg>
+          </div>
+          <div class="work__info">
+            <h3 class="work__name">ÓRBITA Fintech</h3>
+            <p class="work__meta mono">BRANDING · UI · 2025</p>
+          </div>
+          <span class="work__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#contato" class="work" data-reveal>
+          <div class="work__media work__media--b">
+            <svg class="work__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="300" fill="#382B72"/>
+              <g fill="#CBC9F4"><circle cx="90" cy="80" r="5"/><circle cx="320" cy="60" r="3"/><circle cx="270" cy="220" r="4"/><circle cx="60" cy="230" r="3"/><circle cx="200" cy="150" r="56"/></g>
+              <circle cx="200" cy="150" r="56" fill="none" stroke="#8B83E6" stroke-width="10"/>
+            </svg>
+          </div>
+          <div class="work__info">
+            <h3 class="work__name">PULSAR Records</h3>
+            <p class="work__meta mono">IDENTIDADE · MOTION · 2024</p>
+          </div>
+          <span class="work__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#contato" class="work" data-reveal>
+          <div class="work__media work__media--c">
+            <svg class="work__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="300" fill="#CBC9F4"/>
+              <g stroke="#151A32" stroke-width="2" fill="none"><circle cx="140" cy="150" r="70"/><circle cx="230" cy="150" r="70"/></g>
+              <circle cx="185" cy="150" r="24" fill="#8B83E6"/>
+            </svg>
+          </div>
+          <div class="work__info">
+            <h3 class="work__name">LUNA Cosméticos</h3>
+            <p class="work__meta mono">PACKAGING · WEB · 2025</p>
+          </div>
+          <span class="work__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#contato" class="work" data-reveal>
+          <div class="work__media work__media--d">
+            <svg class="work__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="300" fill="#151A32"/>
+              <g fill="none" stroke="#8B83E6" stroke-width="2"><circle cx="200" cy="150" r="30"/><circle cx="200" cy="150" r="58" stroke-dasharray="6 10"/><circle cx="200" cy="150" r="86" stroke-opacity=".5"/></g>
+              <circle cx="286" cy="150" r="8" fill="#CBC9F4"/>
+            </svg>
+          </div>
+          <div class="work__info">
+            <h3 class="work__name">ANDROMEDA Labs</h3>
+            <p class="work__meta mono">DESIGN SYSTEM · APP · 2024</p>
+          </div>
+          <span class="work__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ PROCESSO ============ -->
+    <section class="section" id="processo">
+      <div class="section__head">
+        <p class="section__tag mono" data-reveal>NOVA / 03 — PROCESSO</p>
+        <h2 class="section__title" data-reveal>Colisão, <em>ignição</em>, luz.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step__num mono">FASE 01</span>
+          <h3 class="step__title">Colisão</h3>
+          <p>Imersão no negócio, escuta do time e pesquisa com pessoas reais. É o impacto inicial onde tudo começa.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num mono">FASE 02</span>
+          <h3 class="step__title">Ignição</h3>
+          <p>Conceito, território visual e protótipos rápidos. Ideias colidem até a faísca certa aparecer.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num mono">FASE 03</span>
+          <h3 class="step__title">Supernova</h3>
+          <p>Refinamento, sistemas e entrega completa. A marca explode no mundo — com documentação para seguir brilhando.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num mono">FASE 04</span>
+          <h3 class="step__title">Órbita</h3>
+          <p>Acompanhamento pós-lançamento, evolução contínua e consultoria. Ficamos em órbita com você.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SOBRE / MANIFESTO ============ -->
+    <section class="section section--manifesto" id="sobre">
+      <p class="section__tag mono" data-reveal>NOVA / 04 — MANIFESTO</p>
+      <blockquote class="manifesto" data-reveal>
+        <p>Toda grande ideia nasce no escuro — entre dúvidas, rascunhos e café frio.
+        Nosso trabalho é acender a <em>estrela</em> que já existia dentro de cada marca.</p>
+      </blockquote>
+      <div class="about" data-reveal>
+        <p>
+          A NOVA STUDIO é um estúdio independente de design com sede em São Paulo e clientes em três continentes.
+          Um time enxuto de designers, estrategistas e desenvolvedores obcecados por detalhe —
+          que acredita que bom design não decora: ele <strong>reorganiza o universo ao redor</strong>.
+        </p>
+        <div class="about__chips mono" aria-label="Clientes e reconhecimentos">
+          <span>Awwwards SOTD ×3</span><span>CSS Design Awards</span><span>Behance Featured</span><span>Étoile de Bronze</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section section--contact" id="contato">
+      <div class="contact" data-reveal>
+        <p class="section__tag mono">NOVA / 05 — CONTATO</p>
+        <h2 class="contact__title">Sua marca está pronta<br />para <em>existir</em>?</h2>
+        <p class="contact__sub">Conte o que você está construindo. Respondemos em até 48h terrestres.</p>
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field">
+            <label class="mono" for="f-name">NOME</label>
+            <input id="f-name" name="name" type="text" placeholder="Como devemos te chamar?" required />
+          </div>
+          <div class="field">
+            <label class="mono" for="f-email">E-MAIL</label>
+            <input id="f-email" name="email" type="email" placeholder="voce@empresa.com" required />
+          </div>
+          <div class="field field--full">
+            <label class="mono" for="f-msg">MISSÃO</label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="Descreva seu projeto, prazo e universo…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary field--full" data-magnetic><span>Transmitir mensagem</span></button>
+          <p class="form-status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact__links mono">
+          <a href="mailto:ola@novastudio.design">ola@novastudio.design</a>
+          <a href="tel:+5511999999999">+55 11 99999-9999</a>
+          <span>SÃO PAULO · 23°33′S 46°38′W</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#hero" class="footer__logo" data-magnetic>
+      <svg viewBox="0 0 24 24" class="header__star" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/></svg>
+      NOVA STUDIO
+    </a>
+    <p class="footer__line mono">© 2025 NOVA STUDIO — DESIGN NASCIDO NO ESCURO</p>
+    <div class="footer__social mono">
+      <a href="#" rel="noopener">Instagram</a>
+      <a href="#" rel="noopener">Behance</a>
+      <a href="#" rel="noopener">LinkedIn</a>
+      <a href="#" rel="noopener">Dribbble</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

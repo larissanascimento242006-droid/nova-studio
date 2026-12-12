@@ -129,41 +129,58 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   z-index: 98;
 }
 
-/* ---------- Logomarca oficial (extraída do brand book) ---------- */
-.brand-logo {
+/* ---------- Logomarca oficial (SVGs do brand book) ---------- */
+.brand-mark {
   display: block;
-  height: 38px;
+  height: 42px;
   width: auto;
+  filter: drop-shadow(0 0 16px rgba(139,131,230,0.3));
 }
-.brand-logo--lg { height: 54px; }
-.brand-logo--showcase {
-  height: auto;
-  width: min(420px, 78%);
+.brand-mark--lg { height: 56px; }
+.brand-text { display: flex; flex-direction: column; gap: 0.22rem; }
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--lunar);
+}
+.brand-name em { font-style: normal; font-weight: 500; margin-left: 0.3em; color: var(--iris); }
+.brand-tag {
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  letter-spacing: 0.4em;
+  line-height: 1;
+  color: rgba(245,246,248,0.6);
 }
 
 .header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   z-index: 92;
   transition: transform 0.3s var(--ease-out);
 }
 
 .brand-showcase {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.4rem;
   margin-top: 3.5rem;
 }
 .brand-showcase__tile {
   border-radius: 1.4rem;
-  padding: 3.4rem 2rem 1.6rem;
-  display: grid;
-  place-items: center;
-  gap: 1.8rem;
+  overflow: hidden;
   border: 1px solid rgba(139,131,230,0.16);
+  margin: 0;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
 }
-.brand-showcase__tile--dark { background: #151A32; }
-.brand-showcase__tile--light { background: #F5F6F8; }
-.brand-showcase__tile figcaption { color: rgba(245,246,248,0.55); }
-.brand-showcase__tile--light figcaption { color: rgba(53,43,114,0.65); }
+.brand-showcase__tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(91,75,232,0.55);
+}
+.brand-showcase__tile img { width: 100%; height: auto; display: block; }
 
 /* ---------- Header ---------- */
 .header {
@@ -607,8 +624,12 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   margin: 0 auto;
 }
 .footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
   transition: transform 0.3s var(--ease-out);
 }
+.footer__logo .brand-name { font-size: 1.3rem; }
 .footer__line { color: rgba(245,246,248,0.45); }
 .footer__social { display: flex; gap: 1.3rem; color: rgba(203,201,244,0.7); }
 .footer__social a { transition: color 0.3s; }
@@ -633,9 +654,9 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 @media (max-width: 720px) {
   .burger { display: flex; }
   .brand-showcase { grid-template-columns: 1fr; }
-  .brand-logo { height: 32px; }
-  .brand-logo--lg { height: 42px; }
-  .brand-logo--showcase { width: 88%; }
+  .brand-mark { height: 34px; }
+  .brand-mark--lg { height: 44px; }
+  .brand-tag { font-size: 0.36rem; }
   .nav {
     position: fixed;
     inset: 0;

@@ -4,12 +4,19 @@
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Preloader ---------- */
+  /* ---------- Preloader + entrada ---------- */
   const preloader = document.getElementById("preloader");
-  window.addEventListener("load", () => {
-    setTimeout(() => preloader.classList.add("is-done"), prefersReduced ? 0 : 500);
-  });
-  setTimeout(() => preloader.classList.add("is-done"), 3500);
+  const enterSite = () => {
+    preloader.classList.add("is-done");
+    document.body.classList.add("is-loaded");
+  };
+  if (prefersReduced) {
+    preloader.classList.add("is-done");
+    document.body.classList.add("is-loaded");
+  } else {
+    window.addEventListener("load", () => setTimeout(enterSite, 450));
+    setTimeout(enterSite, 3500);
+  }
 
   /* ---------- Starfield ---------- */
   const canvas = document.getElementById("starfield");

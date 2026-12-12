@@ -147,6 +147,7 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   color: var(--lunar);
 }
 .brand-name em { font-style: normal; font-weight: 400; margin-left: 0.26em; }
+.brand-name .a-flip { display: inline-block; transform: rotate(180deg); }
 .brand-tag {
   font-family: "Montserrat", sans-serif;
   font-weight: 400;

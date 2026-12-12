@@ -14,8 +14,39 @@
     preloader.classList.add("is-done");
     document.body.classList.add("is-loaded");
   } else {
-    window.addEventListener("load", () => setTimeout(enterSite, 450));
-    setTimeout(enterSite, 3500);
+    const introSvg = document.getElementById("nova-intro");
+    let entered = false;
+    const finishIntro = () => {
+      if (entered) return;
+      entered = true;
+      setTimeout(enterSite, 200);
+    };
+    const playIntro = () => {
+      if (!introSvg || typeof introSvg.animate !== "function" || typeof introSvg.getAnimations !== "function") {
+        finishIntro();
+        return;
+      }
+      const EASE = { out: "cubic-bezier(.16,1,.3,1)", pop: "cubic-bezier(.34,1.45,.64,1)" };
+      const A = (el, kf, o) => el.animate(kf, { fill: "both", easing: EASE.out, ...o });
+      const q = (s) => [...introSvg.querySelectorAll(s)];
+      const star = q(".star")[0], burst = q(".burst")[0], fh = q(".fh")[0], fv = q(".fv")[0];
+
+      A(star, [{ transform: "scale(0) rotate(-120deg)", opacity: 0 }, { transform: "scale(1) rotate(0)", opacity: 1 }], { delay: 2250, duration: 1000, easing: EASE.pop });
+      A(burst, [{ transform: "scale(.1)", opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "scale(1.5)", opacity: 0 }], { delay: 2350, duration: 1100 });
+      A(fh, [{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(1)", opacity: 1, offset: .35 }, { transform: "scaleX(1.1)", opacity: 0 }], { delay: 2350, duration: 1000 });
+      A(fv, [{ transform: "scaleY(0)", opacity: 0 }, { transform: "scaleY(1)", opacity: 1, offset: .35 }, { transform: "scaleY(1.1)", opacity: 0 }], { delay: 2350, duration: 1000 });
+
+      const D = q(".draw"), PEN = "cubic-bezier(.4,0,.25,1)";
+      [[0, 300, 520], [1, 650, 850], [2, 1450, 1000]].forEach(([i, delay, duration]) =>
+        A(D[i], [{ strokeDashoffset: 1.04 }, { strokeDashoffset: 0 }], { delay, duration, easing: PEN }));
+
+      A(star, [{ transform: "scale(1)" }, { transform: "scale(1.14) rotate(8deg)" }, { transform: "scale(1)" }], { delay: 3500, duration: 800, easing: "ease-in-out", fill: "forwards" });
+      A(fh, [{ opacity: 0, transform: "scaleX(.2)" }, { opacity: .7, transform: "scaleX(.6)" }, { opacity: 0, transform: "scaleX(.8)" }], { delay: 3500, duration: 800, easing: "ease-in-out", fill: "forwards" });
+
+      setTimeout(finishIntro, 4300);
+    };
+    playIntro();
+    setTimeout(enterSite, 7000);
   }
 
   /* ---------- Starfield ---------- */

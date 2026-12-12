@@ -59,21 +59,21 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
-      <p class="hero__kicker mono" data-reveal><span class="tick"></span> ESTÚDIO DE DESIGN · EST. 2019 · ÓRBITA TERRESTRE</p>
+      <p class="hero__kicker mono"><span class="tick"></span> ESTÚDIO DE DESIGN · EST. 2019 · ÓRBITA TERRESTRE</p>
       <h1 class="hero__title">
-        <span class="hero__line" data-reveal>Design nascido</span>
-        <span class="hero__line hero__line--flare" data-reveal>no <em class="flare">escuro<svg class="flare__burst" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M100 10v40M100 150v40M10 100h40M150 100h40M37 37l28 28M135 135l28 28M163 37l-28 28M65 135l-28 28"/></g></svg></em>,</span>
-        <span class="hero__line" data-reveal>feito para brilhar.</span>
+        <span class="hero__line"><span class="line-inner">Design nascido</span></span>
+        <span class="hero__line hero__line--flare"><span class="line-inner">no <em class="flare">escuro<span class="burst-wrap"><svg class="flare__burst" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M100 10v40M100 150v40M10 100h40M150 100h40M37 37l28 28M135 135l28 28M163 37l-28 28M65 135l-28 28"/></g></svg></span></em>,</span></span>
+        <span class="hero__line"><span class="line-inner">feito para brilhar.</span></span>
       </h1>
-      <p class="hero__sub" data-reveal>
+      <p class="hero__sub">
         Somos a NOVA — um estúdio de design que transforma marcas em supernovas.
         Identidade, produto digital e experiências que as pessoas não esquecem.
       </p>
-      <div class="hero__actions" data-reveal>
+      <div class="hero__actions">
         <a href="#trabalhos" class="btn btn--primary" data-magnetic><span>Ver trabalhos</span></a>
         <a href="#contato" class="btn btn--ghost" data-magnetic><span>Falar com o estúdio</span></a>
       </div>
-      <div class="hero__meta mono" data-reveal>
+      <div class="hero__meta mono">
         <div class="hero__meta-item"><strong data-count="142">0</strong><span>projetos em órbita</span></div>
         <div class="hero__meta-item"><strong data-count="38">0</strong><span>marcas lançadas</span></div>
         <div class="hero__meta-item"><strong data-count="12">0</strong><span>prêmios de design</span></div>
@@ -296,5 +296,10 @@
   </footer>
 
   <script src="script.js"></script>
+  <noscript><style>
+    .preloader { display: none; }
+    .hero__kicker, .hero__sub, .hero__actions, .hero__meta, .hero__scroll,
+    [data-reveal], .line-inner, .flare__burst, .burst-wrap { opacity: 1 !important; transform: none !important; }
+  </style></noscript>
 </body>
 </html>

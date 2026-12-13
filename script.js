@@ -171,16 +171,18 @@
   /* ---------- Menu mobile ---------- */
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
-  burger.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
     burger.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) setMenu(false);
   });
-  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    burger.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-  }));
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(entries => {

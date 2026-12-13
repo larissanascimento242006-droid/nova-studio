@@ -42,6 +42,10 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+a, button, input, textarea, select, label {
+  touch-action: manipulation;
+}
+
 img, svg { display: block; }
 
 /* ---------- Fundo cósmico ---------- */
@@ -823,6 +827,10 @@ button.work {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.18s ease-out, visibility 0.18s;
+  }
+  .nebula {
+    filter: none;
+    animation: none;
   }
   .nav.is-open { opacity: 1; visibility: visible; }
   .nav__link { font-size: 1.5rem; font-family: var(--font-display); }

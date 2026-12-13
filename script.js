@@ -47,31 +47,35 @@
 
       setTimeout(finishIntro, 2400);
     };
-    playIntro();
-    setTimeout(enterSite, 7000);
+    try {
+      playIntro();
+    } catch (err) {
+      finishIntro();
+    }
+    setTimeout(enterSite, 3500);
   }
-
   /* ---------- Starfield ---------- */
   const canvas = document.getElementById("starfield");
   const ctx = canvas.getContext("2d");
   let stars = [];
   let shooting = [];
   let w = 0, h = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   function resize() {
-    w = canvas.width = window.innerWidth * devicePixelRatio;
-    h = canvas.height = window.innerHeight * devicePixelRatio;
+    w = canvas.width = window.innerWidth * dpr;
+    h = canvas.height = window.innerHeight * dpr;
     canvas.style.width = window.innerWidth + "px";
     canvas.style.height = window.innerHeight + "px";
     const count = Math.min(260, Math.floor((window.innerWidth * window.innerHeight) / 6500));
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: (Math.random() * 1.4 + 0.3) * devicePixelRatio,
+      r: (Math.random() * 1.4 + 0.3) * dpr,
       base: Math.random() * 0.55 + 0.2,
       phase: Math.random() * Math.PI * 2,
       speed: Math.random() * 0.012 + 0.004,
-      drift: (Math.random() * 0.06 + 0.01) * devicePixelRatio,
+      drift: (Math.random() * 0.06 + 0.01) * dpr,
       hue: Math.random() > 0.82 ? "139,131,230" : "245,246,248"
     }));
   }
@@ -81,9 +85,9 @@
     shooting.push({
       x: Math.random() * w * 0.8,
       y: Math.random() * h * 0.35,
-      len: (Math.random() * 90 + 60) * devicePixelRatio,
-      vx: (Math.random() * 5 + 6) * devicePixelRatio,
-      vy: (Math.random() * 2 + 1.4) * devicePixelRatio,
+      len: (Math.random() * 90 + 60) * dpr,
+      vx: (Math.random() * 5 + 6) * dpr,
+      vy: (Math.random() * 2 + 1.4) * dpr,
       life: 1
     });
   }
@@ -107,7 +111,7 @@
       grad.addColorStop(0, `rgba(203,201,244,${m.life})`);
       grad.addColorStop(1, "rgba(203,201,244,0)");
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.4 * devicePixelRatio;
+      ctx.lineWidth = 1.4 * dpr;
       ctx.beginPath();
       ctx.moveTo(m.x, m.y);
       ctx.lineTo(m.x - m.len, m.y - m.len * (m.vy / m.vx));

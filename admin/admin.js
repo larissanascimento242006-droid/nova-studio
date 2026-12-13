@@ -31,6 +31,7 @@
 
   /* ---------- Sessão ---------- */
   const mostrarPainel = () => {
+    if (!panel.hidden) return;
     authCard.hidden = true;
     panel.hidden = false;
     detalhe.hidden = true;
@@ -77,12 +78,15 @@
   /* ---------- Lista ---------- */
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+  let renderSeq = 0;
   const carregarLista = async () => {
+    const seq = ++renderSeq;
     listStatus.hidden = true;
     list.innerHTML = "";
     const { data, error } = await SB.from("pedidos")
       .select("*")
       .order("created_at", { ascending: false });
+    if (seq !== renderSeq) return;
     if (error) { setStatusMsg(listStatus, "Não foi possível carregar os pedidos: " + error.message); return; }
     if (!data || !data.length) { setStatusMsg(listStatus, "Nenhum pedido recebido ainda. ✦"); return; }
     data.forEach((p) => {

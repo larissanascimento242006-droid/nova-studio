@@ -19,4 +19,4 @@ npx serve .
 
 ## Publicar no GitHub Pages
 
-Settings → Pages → Source: *Deploy from a branch* → Branch: `main` / raiz. O site fica em `https://larissanascimento242006-droid.github.io/nova-studio/`.
+Settings → Pages → Source: *Deploy from a branch* → Branch: `main` / raiz. O site fica em `https://nova-studio-oficial.github.io/`.

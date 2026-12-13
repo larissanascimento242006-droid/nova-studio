@@ -379,6 +379,63 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; }
 .hero__meta { display: flex; gap: clamp(1.5rem, 5vw, 4rem); margin-top: 3.4rem; flex-wrap: wrap; }
+
+/* ---------- Constelação oficial NS — hero ---------- */
+.hero-constellation {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: clamp(1rem, 6vw, 6rem);
+  width: clamp(280px, 32vw, 500px);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hc-line {
+  fill: none;
+  stroke: rgba(139,131,230,0.34);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.hc-line--star { stroke: rgba(203,201,244,0.45); }
+body.is-loaded .hc-line {
+  animation: hc-draw 3.4s var(--ease-out) forwards;
+  animation-delay: calc(0.9s + var(--l) * 0.8s);
+}
+@keyframes hc-draw { to { stroke-dashoffset: 0; } }
+.hc-dot {
+  fill: var(--lavanda);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  filter: drop-shadow(0 0 5px rgba(139,131,230,0.85));
+}
+body.is-loaded .hc-dot {
+  animation:
+    hc-ignite 0.9s var(--ease-out) forwards,
+    hc-twinkle 4.6s ease-in-out infinite;
+  animation-delay:
+    calc(0.7s + var(--i) * 60ms),
+    calc(2.4s + var(--i) * 60ms);
+}
+.hc-dot--star { fill: #ffffff; filter: drop-shadow(0 0 8px rgba(203,201,244,0.95)); }
+@keyframes hc-ignite {
+  0% { opacity: 0; transform: scale(0); }
+  60% { opacity: 1; transform: scale(1.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hc-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.hc-comet { opacity: 0; }
+@media (max-width: 1240px) { .hero-constellation { width: 30vw; opacity: 0.85; } }
+@media (max-width: 1024px) { .hero-constellation { width: 26vw; opacity: 0.6; } }
+@media (max-width: 900px) { .hero-constellation { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hc-comet { display: none; } }
 .hero__meta-item { display: flex; flex-direction: column; gap: 0.3rem; }
 .hero__meta-item strong {
   font-family: var(--font-display);

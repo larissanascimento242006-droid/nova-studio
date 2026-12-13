@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
 </head>
 <body>
@@ -73,54 +73,82 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
-      <svg class="hero-constellation" viewBox="25 15 765 600" aria-hidden="true">
+      <svg class="hero-constellation" viewBox="15 10 785 610" aria-hidden="true">
         <defs>
           <radialGradient id="hc-glow"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.4" stop-color="#cfd6ff" stop-opacity="0.35"/><stop offset="1" stop-color="#cfd6ff" stop-opacity="0"/></radialGradient>
         </defs>
-        <path class="hc-line" style="--l:0" pathLength="1" d="M42.5 590.0 L63.1 537.4 L83.8 484.9 L89.5 429.3 L79.9 374.3 L60.9 321.1 L42.1 267.9"/>
-        <path class="hc-line" style="--l:1" pathLength="1" d="M42.5 115.3 L64.5 169.5 L96.3 216.7 L142.6 252.5 L186.0 291.5 L228.9 331.3 L271.2 371.6 L313.4 412.1 L355.5 452.6 L397.6 493.2 L440.4 532.9 L489.8 563.6 L546.7 576.9"/>
-        <path class="hc-line" style="--l:2" pathLength="1" d="M557.5 573.0 L598.7 515.5 L610.9 445.6 L571.8 387.4 L513.3 346.0 L451.2 310.1 L389.2 274.0 L341.9 223.0 L357.7 154.4 L418.3 119.2 L489.8 114.8 L561.5 114.6"/>
+        <path class="hc-line" style="--l:0" pathLength="1" d="M42.5 590.0L46.8 578.7L51.5 567.5L55.9 556.3L60.2 545.1L64.5 533.9L69.2 522.7L73.6 511.5L77.9 500.3L82.2 489.1L86.6 477.9L89.5 466.7L89.5 455.5L89.5 444.3L89.5 433.1L89.5 421.9L89.5 410.7L88.4 399.4L84.8 388.2L80.8 377.0L76.8 365.8L72.8 354.6L68.9 343.4L64.9 332.2L60.9 321.0L56.9 309.8L53.0 298.6L49.0 287.4L45.0 276.2L42.1 267.9"/>
+        <path class="hc-line" style="--l:1" pathLength="1" d="M42.5 115.3L50.8 135.2L58.8 155.1L66.7 175.0L74.3 194.8L88.4 211.1L108.3 225.2L128.1 240.4L148.0 257.0L167.9 274.7L187.8 293.2L207.7 311.6L227.5 330.0L247.4 348.8L267.3 368.0L287.2 386.8L307.1 406.0L326.9 425.1L346.8 444.3L366.7 463.4L386.6 482.6L406.4 501.7L426.3 520.9L446.2 537.9L466.1 551.3L486.0 562.5L505.8 568.3L525.7 572.6L545.6 576.9L546.7 576.9"/>
+        <path class="hc-line" style="--l:2" pathLength="1" d="M557.5 573.0L580.3 550.5L595.5 525.6L603.4 500.7L609.2 475.7L612.5 450.8L604.9 425.8L586.8 400.9L561.9 378.5L536.9 360.8L512.0 345.2L487.0 330.4L462.1 316.3L437.2 302.2L412.2 287.7L387.3 272.9L362.4 254.5L342.5 229.9L340.3 205.0L347.2 180.0L356.9 155.1L379.7 133.4L404.6 122.2L429.6 116.8L454.5 115.3L479.5 115.0L504.4 114.6L529.3 114.6L554.3 114.2L561.5 114.6"/>
         <path class="hc-line hc-line--star" style="--l:3" pathLength="1" d="M652 42 L688 124 L766 158 L664 212 L652 334 L636 212 L538 158 L596 143 Z"/>
-        <circle class="hc-dot" style="--i:0" cx="42.5" cy="590.0" r="3"/>
-        <circle class="hc-dot" style="--i:1" cx="63.1" cy="537.4" r="3"/>
-        <circle class="hc-dot" style="--i:2" cx="83.8" cy="484.9" r="3"/>
-        <circle class="hc-dot" style="--i:3" cx="89.5" cy="429.3" r="3"/>
-        <circle class="hc-dot" style="--i:4" cx="79.9" cy="374.3" r="3"/>
-        <circle class="hc-dot" style="--i:5" cx="60.9" cy="321.1" r="3"/>
-        <circle class="hc-dot" style="--i:6" cx="42.1" cy="267.9" r="3"/>
-        <circle class="hc-dot" style="--i:7" cx="42.5" cy="115.3" r="3"/>
-        <circle class="hc-dot" style="--i:8" cx="64.5" cy="169.5" r="3"/>
-        <circle class="hc-dot" style="--i:9" cx="96.3" cy="216.7" r="3"/>
-        <circle class="hc-dot" style="--i:10" cx="142.6" cy="252.5" r="3"/>
-        <circle class="hc-dot" style="--i:11" cx="186.0" cy="291.5" r="3"/>
-        <circle class="hc-dot" style="--i:12" cx="228.9" cy="331.3" r="3"/>
-        <circle class="hc-dot" style="--i:13" cx="271.2" cy="371.6" r="3"/>
-        <circle class="hc-dot" style="--i:14" cx="313.4" cy="412.1" r="3"/>
-        <circle class="hc-dot" style="--i:15" cx="355.5" cy="452.6" r="3"/>
-        <circle class="hc-dot" style="--i:16" cx="397.6" cy="493.2" r="3"/>
-        <circle class="hc-dot" style="--i:17" cx="440.4" cy="532.9" r="3"/>
-        <circle class="hc-dot" style="--i:18" cx="489.8" cy="563.6" r="3"/>
-        <circle class="hc-dot" style="--i:19" cx="546.7" cy="576.9" r="3"/>
-        <circle class="hc-dot" style="--i:20" cx="557.5" cy="573.0" r="3"/>
-        <circle class="hc-dot" style="--i:21" cx="598.7" cy="515.5" r="3"/>
-        <circle class="hc-dot" style="--i:22" cx="610.9" cy="445.6" r="3"/>
-        <circle class="hc-dot" style="--i:23" cx="571.8" cy="387.4" r="3"/>
-        <circle class="hc-dot" style="--i:24" cx="513.3" cy="346.0" r="3"/>
-        <circle class="hc-dot" style="--i:25" cx="451.2" cy="310.1" r="3"/>
-        <circle class="hc-dot" style="--i:26" cx="389.2" cy="274.0" r="3"/>
-        <circle class="hc-dot" style="--i:27" cx="341.9" cy="223.0" r="3"/>
-        <circle class="hc-dot" style="--i:28" cx="357.7" cy="154.4" r="3"/>
-        <circle class="hc-dot" style="--i:29" cx="418.3" cy="119.2" r="3"/>
-        <circle class="hc-dot" style="--i:30" cx="489.8" cy="114.8" r="3"/>
-        <circle class="hc-dot" style="--i:31" cx="561.5" cy="114.6" r="3"/>
-        <circle class="hc-dot hc-dot--star" style="--i:32" cx="652" cy="42" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:33" cx="688" cy="124" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:34" cx="766" cy="158" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:35" cx="664" cy="212" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:36" cx="652" cy="334" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:37" cx="636" cy="212" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:38" cx="538" cy="158" r="3.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:39" cx="596" cy="143" r="3.6"/>
+        <path class="hc-line hc-line--spark" style="--l:4" pathLength="1" d="M652 130 L652 186 M624 158 L680 158"/>
+        <circle class="hc-dot" style="--i:0" cx="42.5" cy="590.0" r="2.6"/>
+        <circle class="hc-dot" style="--i:1" cx="55.0" cy="558.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:2" cx="67.4" cy="527.0" r="2.6"/>
+        <circle class="hc-dot" style="--i:3" cx="79.8" cy="495.4" r="2.6"/>
+        <circle class="hc-dot" style="--i:4" cx="89.5" cy="463.2" r="2.6"/>
+        <circle class="hc-dot" style="--i:5" cx="89.5" cy="429.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:6" cx="87.2" cy="395.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:7" cx="76.1" cy="363.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:8" cx="64.7" cy="331.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:9" cx="53.4" cy="299.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:10" cx="42.1" cy="267.9" r="2.6"/>
+        <circle class="hc-dot" style="--i:11" cx="42.5" cy="115.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:12" cx="55.8" cy="147.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:13" cx="68.8" cy="180.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:14" cx="87.1" cy="209.6" r="2.6"/>
+        <circle class="hc-dot" style="--i:15" cx="115.2" cy="230.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:16" cx="142.6" cy="252.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:17" cx="168.9" cy="275.6" r="2.6"/>
+        <circle class="hc-dot" style="--i:18" cx="194.6" cy="299.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:19" cx="220.3" cy="323.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:20" cx="245.9" cy="347.4" r="2.6"/>
+        <circle class="hc-dot" style="--i:21" cx="271.2" cy="371.6" r="2.6"/>
+        <circle class="hc-dot" style="--i:22" cx="296.6" cy="395.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:23" cx="321.8" cy="420.2" r="2.6"/>
+        <circle class="hc-dot" style="--i:24" cx="347.0" cy="444.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:25" cx="372.3" cy="468.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:26" cx="397.6" cy="493.2" r="2.6"/>
+        <circle class="hc-dot" style="--i:27" cx="422.8" cy="517.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:28" cx="449.6" cy="540.2" r="2.6"/>
+        <circle class="hc-dot" style="--i:29" cx="479.3" cy="558.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:30" cx="512.4" cy="569.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:31" cx="546.7" cy="576.9" r="2.6"/>
+        <circle class="hc-dot" style="--i:32" cx="557.5" cy="573.0" r="2.6"/>
+        <circle class="hc-dot" style="--i:33" cx="586.5" cy="540.4" r="2.6"/>
+        <circle class="hc-dot" style="--i:34" cx="603.5" cy="500.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:35" cx="611.6" cy="457.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:36" cx="598.3" cy="416.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:37" cx="568.8" cy="384.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:38" cx="533.6" cy="358.7" r="2.6"/>
+        <circle class="hc-dot" style="--i:39" cx="496.2" cy="335.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:40" cx="458.1" cy="314.0" r="2.6"/>
+        <circle class="hc-dot" style="--i:41" cx="420.1" cy="292.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:42" cx="382.6" cy="269.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:43" cx="350.7" cy="240.0" r="2.6"/>
+        <circle class="hc-dot" style="--i:44" cx="341.9" cy="199.3" r="2.6"/>
+        <circle class="hc-dot" style="--i:45" cx="355.8" cy="157.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:46" cx="388.3" cy="129.5" r="2.6"/>
+        <circle class="hc-dot" style="--i:47" cx="430.0" cy="116.8" r="2.6"/>
+        <circle class="hc-dot" style="--i:48" cx="473.8" cy="115.1" r="2.6"/>
+        <circle class="hc-dot" style="--i:49" cx="517.7" cy="114.6" r="2.6"/>
+        <circle class="hc-dot" style="--i:50" cx="561.5" cy="114.6" r="2.6"/>
+        <circle class="hc-dot hc-dot--star" style="--i:51" cx="652" cy="42" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:52" cx="688" cy="124" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:53" cx="766" cy="158" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:54" cx="664" cy="212" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:55" cx="652" cy="334" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:56" cx="636" cy="212" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:57" cx="538" cy="158" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:58" cx="596" cy="143" r="3.2"/>
+        <circle class="hc-dot hc-dot--star" style="--i:59" cx="652" cy="158" r="2.4"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:60" cx="170" cy="80" r="1.3"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:61" cx="150" cy="420" r="1.3"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:62" cx="120" cy="180" r="1.3"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:63" cx="210" cy="540" r="1.3"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:64" cx="600" cy="80" r="1.3"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:65" cx="700" cy="420" r="1.3"/>
+        <circle class="hc-dot hc-dot--deco" style="--i:66" cx="300" cy="60" r="1.3"/>
         <g class="hc-comet">
           <circle r="11" fill="url(#hc-glow)"/>
           <circle r="2.6" fill="#ffffff"/>

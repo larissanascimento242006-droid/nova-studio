@@ -84,6 +84,37 @@ body:not(.is-loaded) .nebula { opacity: 0; }
 }
 .preloader.is-done { transform: translateY(-102%); visibility: hidden; }
 
+.preloader.is-done .preloader__intro {
+  transform: scale(1.6);
+  opacity: 0;
+  transition: transform 0.8s var(--ease-out), opacity 0.55s var(--ease-out);
+}
+.preloader__intro {
+  width: min(58vw, 300px);
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.nova-intro .mark { fill: var(--lunar); fill-rule: evenodd; }
+.nova-intro .draw {
+  fill: none;
+  stroke: var(--lunar);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.04;
+}
+.nova-intro .star,
+.nova-intro .burst,
+.nova-intro .flare { transform-box: view-box; transform-origin: 0 0; }
+.nova-intro .star,
+.nova-intro .burst,
+.nova-intro .flare,
+.nova-intro .draw { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .nova-intro .burst, .nova-intro .flare { display: none; }
+}
+
 /* ---------- Flash de supernova na entrada ---------- */
 .nova-flash {
   position: fixed;

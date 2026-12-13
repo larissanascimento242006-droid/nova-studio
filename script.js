@@ -267,8 +267,6 @@
   items.forEach((item) => {
     const clone = item.cloneNode(true);
     clone.setAttribute("aria-hidden", "true");
-    clone.classList.add("is-visible");
-    clone.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
     clone.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
     grid.appendChild(clone);
   });
@@ -295,7 +293,7 @@
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(grid);
 
   let acc = 0;
-  const SPEED = 0.22;
+  const SPEED = 0.6;
   (function tick() {
     if (inView && !document.hidden && performance.now() >= holdUntil && half > 0) {
       acc += SPEED;

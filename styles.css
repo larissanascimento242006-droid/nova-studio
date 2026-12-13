@@ -508,11 +508,12 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 .work__note {
   margin-top: 1rem;
   max-width: 62ch;
-  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
   line-height: 1.55;
   color: rgba(245,246,248,0.7);
 }
-.work__note strong { color: var(--lavanda); }
 .work-grid {
   display: flex;
   gap: 1.4rem;

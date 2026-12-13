@@ -327,9 +327,9 @@
     return true;
   };
 
-  const buildSummary = () => {
-    const rows = [];
-    const line = (k, v) => { if (v && v.length) rows.push("<p><strong>" + k + ":</strong> " + esc(v) + "</p>"); };
+  const collectAnswers = () => {
+    const answers = {};
+    const line = (k, v) => { if (v && v.length) answers[k] = v; };
     const services = [];
     ["subBranding", "subSocial", "subCreative"].forEach((id) => {
       const el = document.getElementById(id);
@@ -358,6 +358,13 @@
     line("Prazo", chipsOn(g4[0]).join(", "));
     line("Investimento estimado", chipsOn(g4[1]).join(", "));
     line("Contratação", chipsOn(g4[2]).join(", "));
+    return answers;
+  };
+
+  const buildSummary = () => {
+    const rows = [];
+    const answers = collectAnswers();
+    Object.keys(answers).forEach((k) => rows.push("<p><strong>" + k + ":</strong> " + esc(answers[k]) + "</p>"));
     document.getElementById("wizSummaryBody").innerHTML = rows.join("");
     document.getElementById("wizSummary").hidden = false;
   };
@@ -379,13 +386,13 @@
     const channel = chipsOn(document.getElementById("channelChips")).join(", ");
     const summaryText = document.getElementById("wizSummaryBody").innerText;
     const payload = {
+      _subject: "Briefing NOVA STUDIO — " + (val("w-brand") || val("w-name") || "Novo pedido"),
       data: new Date().toISOString(),
       nome: val("w-name"),
       email: val("w-email"),
-      whatsapp: val("w-zap"),
+      whatsapp: val("w-zap") || "-",
       canal: channel,
-      marca: val("w-brand"),
-      resumo: summaryText
+      ...collectAnswers()
     };
     const endpoint = form.dataset.endpoint || "";
 
@@ -425,7 +432,7 @@
       "Canal preferido: " + payload.canal + "\n\n" +
       summaryText;
     window.location.href = "mailto:ola@novastudio.design?subject=" +
-      encodeURIComponent("Briefing NOVA STUDIO — " + (payload.marca || "Nova marca")) +
+      encodeURIComponent("Briefing NOVA STUDIO — " + (payload["Marca"] || payload.nome || "Nova marca")) +
       "&body=" + encodeURIComponent(body);
     setTimeout(() => {
       status.textContent = "✦ Briefing pronto! Seu e-mail vai abrir com tudo preenchido — é só enviar.";

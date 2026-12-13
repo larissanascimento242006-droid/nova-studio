@@ -22,6 +22,8 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -713,7 +715,7 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 }
 
 /* ---------- Pedidos — formulário em etapas ---------- */
-.wiz { display: grid; gap: 1.1rem; max-width: 720px; width: 100%; min-width: 0; }
+.wiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 720px; width: 100%; min-width: 0; }
 .wiz__head {
   display: flex;
   justify-content: space-between;
@@ -792,10 +794,12 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 .wiz__err { color: #f0a3a3; font-size: 0.74rem; margin-top: 0.9rem; }
 .wiz__nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.8rem;
   justify-content: flex-end;
   margin-top: 0.4rem;
 }
+.wiz__nav .btn { min-width: 0; }
 .wiz__summary {
   min-width: 0;
   background: rgba(13,17,36,0.55);

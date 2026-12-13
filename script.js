@@ -394,12 +394,13 @@
       status.textContent = "⟶ Enviando seu briefing…";
       btnSend.disabled = true;
       try {
-        await fetch(endpoint, {
+        const res = await fetch(endpoint, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) throw new Error("envio recusado");
         status.textContent = "✦ Briefing enviado com sucesso! A NOVA entra em contato em breve.";
         form.reset();
         step = 1;

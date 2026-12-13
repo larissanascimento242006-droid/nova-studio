@@ -83,36 +83,6 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   transition: transform 0.9s cubic-bezier(.77, 0, .18, 1), visibility 0.9s;
 }
 .preloader.is-done { transform: translateY(-102%); visibility: hidden; }
-.preloader.is-done .preloader__intro {
-  transform: scale(1.6);
-  opacity: 0;
-  transition: transform 0.8s var(--ease-out), opacity 0.55s var(--ease-out);
-}
-.preloader__intro {
-  width: min(58vw, 300px);
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-.nova-intro .mark { fill: var(--lunar); fill-rule: evenodd; }
-.nova-intro .draw {
-  fill: none;
-  stroke: var(--lunar);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.04;
-}
-.nova-intro .star,
-.nova-intro .burst,
-.nova-intro .flare { transform-box: view-box; transform-origin: 0 0; }
-.nova-intro .star,
-.nova-intro .burst,
-.nova-intro .flare,
-.nova-intro .draw { will-change: transform, opacity; }
-@media (prefers-reduced-motion: reduce) {
-  .nova-intro .burst, .nova-intro .flare { display: none; }
-}
 
 /* ---------- Flash de supernova na entrada ---------- */
 .nova-flash {
@@ -380,82 +350,6 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; }
 .hero__meta { display: flex; gap: clamp(1.5rem, 5vw, 4rem); margin-top: 3.4rem; flex-wrap: wrap; }
 
-/* ---------- Constelação oficial NS — hero (estilo céu delicado) ---------- */
-/* Estado-base = símbolo formado (visível sem JS / motion reduzido /
-   atrás do preloader). A animação roda só com body.is-loaded. */
-.hero-constellation {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  right: max(calc((100% - 100vw) / 2 + 1rem), -6vw);
-  width: clamp(240px, 21vw, 360px);
-  transform: translateY(-50%);
-  pointer-events: none;
-  overflow: visible;
-}
-.hc-line {
-  fill: none;
-  stroke: rgba(139,131,230,0.17);
-  stroke-width: 0.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.hc-line--star { stroke: rgba(203,201,244,0.26); }
-body.is-loaded .hc-line { animation: hc-lines 11s ease-in-out infinite; }
-@keyframes hc-lines {
-  0%, 20% { stroke-dashoffset: 1; opacity: 0; }
-  30% { opacity: 0.8; }
-  38% { stroke-dashoffset: 0; opacity: 1; }
-  78% { stroke-dashoffset: 0; opacity: 1; }
-  86%, 100% { stroke-dashoffset: 1; opacity: 0; }
-}
-.hc-dot {
-  fill: rgba(226,229,248,0.92);
-  opacity: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-body.is-loaded .hc-dot {
-  animation: hc-journey 11s var(--ez, cubic-bezier(0.45, 0.05, 0.2, 1)) infinite;
-}
-@keyframes hc-journey {
-  0% { transform: translate(var(--sx), var(--sy)) scale(0.6); opacity: 0; }
-  5% { opacity: 0.85; }
-  30% { transform: translate(calc(var(--sx) * 0.5 + var(--mx)), calc(var(--sy) * 0.5 + var(--my))) scale(0.9); opacity: 0.9; }
-  36% { transform: translate(0, 0) scale(1); opacity: 1; }
-  76% { transform: translate(0, 0) scale(1); opacity: 1; }
-  88% { transform: translate(var(--sx), var(--sy)) scale(0.6); opacity: 0; }
-  100% { transform: translate(var(--sx), var(--sy)) scale(0.6); opacity: 0; }
-}
-.hc-dot--star {
-  fill: #f2f3fc;
-  filter: drop-shadow(0 0 3px rgba(203,201,244,0.55));
-}
-body.is-loaded .hc-dot--star {
-  animation:
-    hc-journey 11s var(--ez, cubic-bezier(0.45, 0.05, 0.2, 1)) infinite,
-    hc-star-glow 11s ease-in-out infinite;
-}
-@keyframes hc-star-glow {
-  0%, 30% { filter: drop-shadow(0 0 1px rgba(203,201,244,0.3)); }
-  42% { filter: drop-shadow(0 0 6px rgba(203,201,244,0.9)); }
-  55%, 70% { filter: drop-shadow(0 0 4px rgba(203,201,244,0.65)); }
-  80% { filter: drop-shadow(0 0 6px rgba(203,201,244,0.9)); }
-  90%, 100% { filter: drop-shadow(0 0 1px rgba(203,201,244,0.3)); }
-}
-.hc-dot--sky {
-  fill: rgba(203,201,244,0.5);
-}
-body.is-loaded .hc-dot--sky { animation: hc-twinkle 6.5s ease-in-out infinite; animation-delay: calc(var(--i) * 130ms); }
-@keyframes hc-twinkle {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 0.2; }
-}
-@media (max-width: 1240px) { .hero-constellation { width: 19vw; opacity: 0.85; } }
-@media (max-width: 1024px) { .hero-constellation { width: 24vw; opacity: 0.6; right: 1rem; } }
-@media (max-width: 900px) { .hero-constellation { display: none; } }
 .hero__meta-item { display: flex; flex-direction: column; gap: 0.3rem; }
 .hero__meta-item strong {
   font-family: var(--font-display);
@@ -605,15 +499,18 @@ button.work {
 .work:hover .work__media img,
 .work:focus-visible .work__media img { filter: brightness(1.12); }
 .work--feature { grid-column: 1 / -1; }
+.work--feature .work__media { aspect-ratio: 21 / 10; }
 .work--feature .work__media img {
-  width: auto;
-  max-width: min(100%, 420px);
-  margin-inline: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
 }
 .work--feature .work__name { font-size: 1.5rem; }
 .work__hint { color: var(--iris); white-space: nowrap; transition: color 0.3s; }
 .work:hover .work__hint, .work:focus-visible .work__hint { color: var(--lavanda); }
 @media (max-width: 720px) {
+  .work--feature .work__media { aspect-ratio: 4 / 3; }
   .work__hint { display: none; }
 }
 

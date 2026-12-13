@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
 </head>
 <body>
@@ -74,87 +74,105 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
       <svg class="hero-constellation" viewBox="15 10 785 610" aria-hidden="true">
-        <defs>
-          <radialGradient id="hc-glow"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.4" stop-color="#cfd6ff" stop-opacity="0.35"/><stop offset="1" stop-color="#cfd6ff" stop-opacity="0"/></radialGradient>
-        </defs>
-        <path class="hc-line" style="--l:0" pathLength="1" d="M42.5 590.0L46.8 578.7L51.5 567.5L55.9 556.3L60.2 545.1L64.5 533.9L69.2 522.7L73.6 511.5L77.9 500.3L82.2 489.1L86.6 477.9L89.5 466.7L89.5 455.5L89.5 444.3L89.5 433.1L89.5 421.9L89.5 410.7L88.4 399.4L84.8 388.2L80.8 377.0L76.8 365.8L72.8 354.6L68.9 343.4L64.9 332.2L60.9 321.0L56.9 309.8L53.0 298.6L49.0 287.4L45.0 276.2L42.1 267.9"/>
-        <path class="hc-line" style="--l:1" pathLength="1" d="M42.5 115.3L50.8 135.2L58.8 155.1L66.7 175.0L74.3 194.8L88.4 211.1L108.3 225.2L128.1 240.4L148.0 257.0L167.9 274.7L187.8 293.2L207.7 311.6L227.5 330.0L247.4 348.8L267.3 368.0L287.2 386.8L307.1 406.0L326.9 425.1L346.8 444.3L366.7 463.4L386.6 482.6L406.4 501.7L426.3 520.9L446.2 537.9L466.1 551.3L486.0 562.5L505.8 568.3L525.7 572.6L545.6 576.9L546.7 576.9"/>
-        <path class="hc-line" style="--l:2" pathLength="1" d="M557.5 573.0L580.3 550.5L595.5 525.6L603.4 500.7L609.2 475.7L612.5 450.8L604.9 425.8L586.8 400.9L561.9 378.5L536.9 360.8L512.0 345.2L487.0 330.4L462.1 316.3L437.2 302.2L412.2 287.7L387.3 272.9L362.4 254.5L342.5 229.9L340.3 205.0L347.2 180.0L356.9 155.1L379.7 133.4L404.6 122.2L429.6 116.8L454.5 115.3L479.5 115.0L504.4 114.6L529.3 114.6L554.3 114.2L561.5 114.6"/>
-        <path class="hc-line hc-line--star" style="--l:3" pathLength="1" d="M652 42 L688 124 L766 158 L664 212 L652 334 L636 212 L538 158 L596 143 Z"/>
-        <path class="hc-line hc-line--spark" style="--l:4" pathLength="1" d="M652 130 L652 186 M624 158 L680 158"/>
-        <circle class="hc-dot" style="--i:0;--sx:-432px;--sy:-280px;--mx:105px;--my:-67px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="42.5" cy="590.0" r="2.6"/>
-        <circle class="hc-dot" style="--i:1;--sx:366px;--sy:-53px;--mx:20px;--my:55px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="57.9" cy="551.1" r="2.6"/>
-        <circle class="hc-dot" style="--i:2;--sx:-444px;--sy:-199px;--mx:-107px;--my:-14px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="65.6" cy="531.2" r="2.6"/>
-        <circle class="hc-dot" style="--i:3;--sx:89px;--sy:-517px;--mx:-11px;--my:-79px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="76.6" cy="503.7" r="2.6"/>
-        <circle class="hc-dot" style="--i:4;--sx:-293px;--sy:233px;--mx:56px;--my:-47px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="86.7" cy="477.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:5;--sx:-208px;--sy:188px;--mx:6px;--my:-94px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="89.5" cy="432.8" r="2.6"/>
-        <circle class="hc-dot" style="--i:6;--sx:-223px;--sy:-155px;--mx:-5px;--my:-47px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="85.4" cy="390.2" r="2.6"/>
-        <circle class="hc-dot" style="--i:7;--sx:-319px;--sy:65px;--mx:-18px;--my:36px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="68.7" cy="342.8" r="2.6"/>
-        <circle class="hc-dot" style="--i:8;--sx:292px;--sy:-376px;--mx:-13px;--my:-114px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="60.8" cy="320.7" r="2.6"/>
-        <circle class="hc-dot" style="--i:9;--sx:129px;--sy:-304px;--mx:-97px;--my:-22px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="49.3" cy="288.1" r="2.6"/>
-        <circle class="hc-dot" style="--i:10;--sx:382px;--sy:-197px;--mx:31px;--my:-22px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="42.1" cy="267.9" r="2.6"/>
-        <circle class="hc-dot" style="--i:11;--sx:-318px;--sy:-64px;--mx:44px;--my:-73px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="42.5" cy="115.3" r="2.6"/>
-        <circle class="hc-dot" style="--i:12;--sx:-76px;--sy:232px;--mx:-129px;--my:4px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="58.0" cy="153.2" r="2.6"/>
-        <circle class="hc-dot" style="--i:13;--sx:517px;--sy:-78px;--mx:129px;--my:-76px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="70.0" cy="183.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:14;--sx:233px;--sy:-210px;--mx:129px;--my:-29px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="101.2" cy="220.2" r="2.6"/>
-        <circle class="hc-dot" style="--i:15;--sx:301px;--sy:366px;--mx:-130px;--my:35px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="128.9" cy="241.0" r="2.6"/>
-        <circle class="hc-dot" style="--i:16;--sx:-264px;--sy:16px;--mx:55px;--my:27px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="150.6" cy="259.3" r="2.6"/>
-        <circle class="hc-dot" style="--i:17;--sx:21px;--sy:268px;--mx:-90px;--my:-87px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="171.2" cy="277.8" r="2.6"/>
-        <circle class="hc-dot" style="--i:18;--sx:-62px;--sy:-461px;--mx:-66px;--my:-65px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="199.0" cy="303.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:19;--sx:-322px;--sy:-429px;--mx:-46px;--my:5px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="219.8" cy="322.8" r="2.6"/>
-        <circle class="hc-dot" style="--i:20;--sx:-456px;--sy:-68px;--mx:-22px;--my:-28px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="248.0" cy="349.3" r="2.6"/>
-        <circle class="hc-dot" style="--i:21;--sx:-88px;--sy:-314px;--mx:61px;--my:94px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="283.2" cy="383.1" r="2.6"/>
-        <circle class="hc-dot" style="--i:22;--sx:324px;--sy:-201px;--mx:-4px;--my:-15px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="306.8" cy="405.7" r="2.6"/>
-        <circle class="hc-dot" style="--i:23;--sx:210px;--sy:76px;--mx:-13px;--my:-18px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="326.2" cy="424.4" r="2.6"/>
-        <circle class="hc-dot" style="--i:24;--sx:503px;--sy:19px;--mx:-100px;--my:-13px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="363.6" cy="460.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:25;--sx:212px;--sy:81px;--mx:39px;--my:-94px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="389.8" cy="485.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:26;--sx:-330px;--sy:-25px;--mx:118px;--my:-21px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="406.1" cy="501.4" r="2.6"/>
-        <circle class="hc-dot" style="--i:27;--sx:-494px;--sy:-106px;--mx:112px;--my:-6px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="421.4" cy="516.2" r="2.6"/>
-        <circle class="hc-dot" style="--i:28;--sx:117px;--sy:-451px;--mx:-33px;--my:-82px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="438.9" cy="531.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:29;--sx:322px;--sy:191px;--mx:86px;--my:80px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="471.7" cy="554.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:30;--sx:-501px;--sy:89px;--mx:-80px;--my:-99px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="514.0" cy="570.1" r="2.6"/>
-        <circle class="hc-dot" style="--i:31;--sx:-291px;--sy:174px;--mx:-75px;--my:-3px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="546.7" cy="576.9" r="2.6"/>
-        <circle class="hc-dot" style="--i:32;--sx:-218px;--sy:-300px;--mx:-33px;--my:21px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="557.5" cy="573.0" r="2.6"/>
-        <circle class="hc-dot" style="--i:33;--sx:49px;--sy:203px;--mx:-99px;--my:30px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="581.5" cy="548.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:34;--sx:425px;--sy:136px;--mx:127px;--my:-50px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="602.3" cy="504.2" r="2.6"/>
-        <circle class="hc-dot" style="--i:35;--sx:396px;--sy:126px;--mx:-35px;--my:-95px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="609.6" cy="472.9" r="2.6"/>
-        <circle class="hc-dot" style="--i:36;--sx:-405px;--sy:-234px;--mx:-10px;--my:76px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="609.1" cy="439.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:37;--sx:420px;--sy:335px;--mx:-4px;--my:-110px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="586.1" cy="400.3" r="2.6"/>
-        <circle class="hc-dot" style="--i:38;--sx:-284px;--sy:-225px;--mx:31px;--my:3px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="536.5" cy="360.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:39;--sx:144px;--sy:413px;--mx:-8px;--my:5px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="511.5" cy="344.9" r="2.6"/>
-        <circle class="hc-dot" style="--i:40;--sx:-388px;--sy:253px;--mx:23px;--my:104px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="458.8" cy="314.4" r="2.6"/>
-        <circle class="hc-dot" style="--i:41;--sx:-210px;--sy:405px;--mx:-93px;--my:-126px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="404.3" cy="283.0" r="2.6"/>
-        <circle class="hc-dot" style="--i:42;--sx:-598px;--sy:136px;--mx:-79px;--my:-93px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="378.8" cy="266.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:43;--sx:-411px;--sy:-84px;--mx:-63px;--my:48px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="342.3" cy="227.7" r="2.6"/>
-        <circle class="hc-dot" style="--i:44;--sx:419px;--sy:-331px;--mx:59px;--my:15px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="347.4" cy="179.4" r="2.6"/>
-        <circle class="hc-dot" style="--i:45;--sx:303px;--sy:394px;--mx:24px;--my:-126px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="357.5" cy="154.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:46;--sx:-218px;--sy:-327px;--mx:-77px;--my:-62px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="379.3" cy="133.8" r="2.6"/>
-        <circle class="hc-dot" style="--i:47;--sx:-52px;--sy:487px;--mx:-51px;--my:9px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="434.7" cy="116.5" r="2.6"/>
-        <circle class="hc-dot" style="--i:48;--sx:-60px;--sy:253px;--mx:45px;--my:-26px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="471.0" cy="115.1" r="2.6"/>
-        <circle class="hc-dot" style="--i:49;--sx:-215px;--sy:-441px;--mx:128px;--my:120px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="514.7" cy="114.6" r="2.6"/>
-        <circle class="hc-dot" style="--i:50;--sx:-4px;--sy:496px;--mx:-104px;--my:-83px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="561.5" cy="114.6" r="2.6"/>
-        <circle class="hc-dot hc-dot--star" style="--i:51;--sx:-367px;--sy:-350px;--mx:-108px;--my:-129px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="652" cy="42" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:52;--sx:-136px;--sy:200px;--mx:4px;--my:-48px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="688" cy="124" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:53;--sx:-24px;--sy:-374px;--mx:88px;--my:-126px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="766" cy="158" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:54;--sx:456px;--sy:329px;--mx:-54px;--my:-112px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="664" cy="212" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:55;--sx:230px;--sy:-332px;--mx:-55px;--my:90px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="652" cy="334" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:56;--sx:239px;--sy:209px;--mx:-110px;--my:53px;--ez:cubic-bezier(0.3,0.1,0.2,1)" cx="636" cy="212" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:57;--sx:79px;--sy:263px;--mx:-78px;--my:51px;--ez:cubic-bezier(0.55,0.06,0.25,1)" cx="538" cy="158" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:58;--sx:108px;--sy:-479px;--mx:78px;--my:-51px;--ez:cubic-bezier(0.36,0.28,0.18,1)" cx="596" cy="143" r="3.2"/>
-        <circle class="hc-dot hc-dot--star" style="--i:59;--sx:281px;--sy:-120px;--mx:-47px;--my:-40px;--ez:cubic-bezier(0.5,0,0.15,1)" cx="652" cy="158" r="2.4"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:60" cx="170" cy="80" r="1.3"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:61" cx="150" cy="420" r="1.3"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:62" cx="120" cy="180" r="1.3"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:63" cx="210" cy="540" r="1.3"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:64" cx="600" cy="80" r="1.3"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:65" cx="700" cy="420" r="1.3"/>
-        <circle class="hc-dot hc-dot--deco" style="--i:66" cx="300" cy="60" r="1.3"/>
-        <g class="hc-comet">
-          <circle r="11" fill="url(#hc-glow)"/>
-          <circle r="2.6" fill="#ffffff"/>
-          <animateMotion dur="9s" begin="5.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.35;1" calcMode="linear" path="M42.5 115.3L50.8 135.2L58.8 155.1L66.7 175.0L74.3 194.8L88.4 211.1L108.3 225.2L128.1 240.4L148.0 257.0L167.9 274.7L187.8 293.2L207.7 311.6L227.5 330.0L247.4 348.8L267.3 368.0L287.2 386.8L307.1 406.0L326.9 425.1L346.8 444.3L366.7 463.4L386.6 482.6L406.4 501.7L426.3 520.9L446.2 537.9L466.1 551.3L486.0 562.5L505.8 568.3L525.7 572.6L545.6 576.9L546.7 576.9"/>
-          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.3;0.4;1" dur="9s" begin="5.5s" repeatCount="indefinite"/>
-        </g>
+        <path class="hc-line" pathLength="1" d="M42.5 590.0L46.8 578.7L51.5 567.5L55.9 556.3L60.2 545.1L64.5 533.9L69.2 522.7L73.6 511.5L77.9 500.3L82.2 489.1L86.6 477.9L89.5 466.7L89.5 455.5L89.5 444.3L89.5 433.1L89.5 421.9L89.5 410.7L88.4 399.4L84.8 388.2L80.8 377.0L76.8 365.8L72.8 354.6L68.9 343.4L64.9 332.2L60.9 321.0L56.9 309.8L53.0 298.6L49.0 287.4L45.0 276.2L42.1 267.9"/>
+        <path class="hc-line" pathLength="1" d="M42.5 115.3L50.8 135.2L58.8 155.1L66.7 175.0L74.3 194.8L88.4 211.1L108.3 225.2L128.1 240.4L148.0 257.0L167.9 274.7L187.8 293.2L207.7 311.6L227.5 330.0L247.4 348.8L267.3 368.0L287.2 386.8L307.1 406.0L326.9 425.1L346.8 444.3L366.7 463.4L386.6 482.6L406.4 501.7L426.3 520.9L446.2 537.9L466.1 551.3L486.0 562.5L505.8 568.3L525.7 572.6L545.6 576.9L546.7 576.9"/>
+        <path class="hc-line" pathLength="1" d="M557.5 573.0L580.3 550.5L595.5 525.6L603.4 500.7L609.2 475.7L612.5 450.8L604.9 425.8L586.8 400.9L561.9 378.5L536.9 360.8L512.0 345.2L487.0 330.4L462.1 316.3L437.2 302.2L412.2 287.7L387.3 272.9L362.4 254.5L342.5 229.9L340.3 205.0L347.2 180.0L356.9 155.1L379.7 133.4L404.6 122.2L429.6 116.8L454.5 115.3L479.5 115.0L504.4 114.6L529.3 114.6L554.3 114.2L561.5 114.6"/>
+        <path class="hc-line hc-line--star" pathLength="1" d="M651.3 335.5 L649.2 280.4 L609.9 182.7 L531.9 158.9 L576.4 150.9 L644.2 81.9 L652.8 42.4 L656.0 67.1 L749.5 155.8 L770.7 158.4 L716.5 170.1 L656.8 253.4 L652.5 332.1 Z"/>
+        <circle class="hc-dot" style="--i:0;--sx:-432px;--sy:-207px;--mx:-25px;--my:-96px" cx="42.5" cy="590.0" r="1.6"/>
+        <circle class="hc-dot" style="--i:1;--sx:-110px;--sy:-385px;--mx:38px;--my:-68px" cx="46.5" cy="579.5" r="1.4"/>
+        <circle class="hc-dot" style="--i:2;--sx:-174px;--sy:-317px;--mx:-40px;--my:-1px" cx="49.9" cy="571.3" r="1.6"/>
+        <circle class="hc-dot" style="--i:3;--sx:341px;--sy:-151px;--mx:-57px;--my:83px" cx="55.7" cy="556.8" r="1.2"/>
+        <circle class="hc-dot" style="--i:4;--sx:-106px;--sy:-272px;--mx:27px;--my:-44px" cx="58.5" cy="549.6" r="1.6"/>
+        <circle class="hc-dot" style="--i:5;--sx:-377px;--sy:10px;--mx:-6px;--my:-47px" cx="63.5" cy="536.5" r="1.6"/>
+        <circle class="hc-dot" style="--i:6;--sx:285px;--sy:-30px;--mx:-13px;--my:-78px" cx="68.0" cy="525.5" r="1.4"/>
+        <circle class="hc-dot" style="--i:7;--sx:252px;--sy:302px;--mx:-110px;--my:51px" cx="70.8" cy="518.5" r="1.2"/>
+        <circle class="hc-dot" style="--i:8;--sx:43px;--sy:-397px;--mx:104px;--my:89px" cx="75.8" cy="505.8" r="1.4"/>
+        <circle class="hc-dot" style="--i:9;--sx:-204px;--sy:273px;--mx:7px;--my:28px" cx="78.4" cy="499.0" r="1.4"/>
+        <circle class="hc-dot" style="--i:10;--sx:252px;--sy:99px;--mx:-51px;--my:1px" cx="82.9" cy="487.2" r="1.6"/>
+        <circle class="hc-dot" style="--i:11;--sx:290px;--sy:-67px;--mx:-75px;--my:-82px" cx="42.5" cy="115.3" r="1.2"/>
+        <circle class="hc-dot" style="--i:12;--sx:-133px;--sy:-175px;--mx:92px;--my:30px" cx="52.5" cy="139.4" r="1.2"/>
+        <circle class="hc-dot" style="--i:13;--sx:-19px;--sy:205px;--mx:-13px;--my:16px" cx="57.1" cy="151.0" r="1.4"/>
+        <circle class="hc-dot" style="--i:14;--sx:-283px;--sy:-199px;--mx:-88px;--my:56px" cx="67.0" cy="175.8" r="1.6"/>
+        <circle class="hc-dot" style="--i:15;--sx:478px;--sy:-131px;--mx:69px;--my:-107px" cx="77.6" cy="198.6" r="1.4"/>
+        <circle class="hc-dot" style="--i:16;--sx:446px;--sy:-277px;--mx:103px;--my:54px" cx="102.2" cy="220.8" r="1.6"/>
+        <circle class="hc-dot" style="--i:17;--sx:-312px;--sy:213px;--mx:-94px;--my:3px" cx="128.9" cy="241.0" r="1.6"/>
+        <circle class="hc-dot" style="--i:18;--sx:-256px;--sy:157px;--mx:-67px;--my:-8px" cx="144.5" cy="254.1" r="1.2"/>
+        <circle class="hc-dot" style="--i:19;--sx:370px;--sy:260px;--mx:-94px;--my:-120px" cx="162.4" cy="269.8" r="1.6"/>
+        <circle class="hc-dot" style="--i:20;--sx:163px;--sy:194px;--mx:-27px;--my:37px" cx="186.2" cy="291.7" r="1.2"/>
+        <circle class="hc-dot" style="--i:21;--sx:292px;--sy:117px;--mx:-24px;--my:-82px" cx="197.1" cy="301.8" r="1.6"/>
+        <circle class="hc-dot" style="--i:22;--sx:-5px;--sy:322px;--mx:-27px;--my:1px" cx="216.9" cy="320.2" r="1.2"/>
+        <circle class="hc-dot" style="--i:23;--sx:326px;--sy:245px;--mx:-1px;--my:2px" cx="230.6" cy="333.0" r="1.4"/>
+        <circle class="hc-dot" style="--i:24;--sx:-113px;--sy:234px;--mx:71px;--my:-33px" cx="243.4" cy="345.0" r="1.6"/>
+        <circle class="hc-dot" style="--i:25;--sx:-53px;--sy:484px;--mx:-79px;--my:12px" cx="255.0" cy="356.1" r="1.2"/>
+        <circle class="hc-dot" style="--i:26;--sx:172px;--sy:507px;--mx:-28px;--my:-83px" cx="281.1" cy="381.0" r="1.6"/>
+        <circle class="hc-dot" style="--i:27;--sx:-242px;--sy:-57px;--mx:15px;--my:-44px" cx="294.2" cy="393.5" r="1.6"/>
+        <circle class="hc-dot" style="--i:28;--sx:339px;--sy:-334px;--mx:-54px;--my:12px" cx="309.6" cy="408.4" r="1.4"/>
+        <circle class="hc-dot" style="--i:29;--sx:321px;--sy:-177px;--mx:-63px;--my:16px" cx="328.0" cy="426.2" r="1.6"/>
+        <circle class="hc-dot" style="--i:30;--sx:68px;--sy:-311px;--mx:-63px;--my:36px" cx="356.3" cy="453.4" r="1.2"/>
+        <circle class="hc-dot" style="--i:31;--sx:196px;--sy:-453px;--mx:69px;--my:85px" cx="368.3" cy="465.0" r="1.2"/>
+        <circle class="hc-dot" style="--i:32;--sx:317px;--sy:-226px;--mx:42px;--my:-35px" cx="557.5" cy="573.0" r="1.2"/>
+        <circle class="hc-dot" style="--i:33;--sx:197px;--sy:-507px;--mx:-19px;--my:-2px" cx="573.3" cy="557.4" r="1.4"/>
+        <circle class="hc-dot" style="--i:34;--sx:-11px;--sy:-233px;--mx:-80px;--my:-77px" cx="590.1" cy="534.5" r="1.2"/>
+        <circle class="hc-dot" style="--i:35;--sx:469px;--sy:70px;--mx:-1px;--my:86px" cx="602.0" cy="505.2" r="1.6"/>
+        <circle class="hc-dot" style="--i:36;--sx:346px;--sy:385px;--mx:1px;--my:48px" cx="610.2" cy="468.4" r="1.4"/>
+        <circle class="hc-dot" style="--i:37;--sx:256px;--sy:324px;--mx:-115px;--my:-117px" cx="608.3" cy="437.1" r="1.6"/>
+        <circle class="hc-dot" style="--i:38;--sx:-266px;--sy:-309px;--mx:119px;--my:-85px" cx="597.1" cy="415.1" r="1.4"/>
+        <circle class="hc-dot" style="--i:39;--sx:317px;--sy:-23px;--mx:103px;--my:-66px" cx="584.1" cy="398.5" r="1.2"/>
+        <circle class="hc-dot" style="--i:40;--sx:-4px;--sy:304px;--mx:-59px;--my:75px" cx="556.4" cy="374.6" r="1.6"/>
+        <circle class="hc-dot" style="--i:41;--sx:-210px;--sy:346px;--mx:93px;--my:-87px" cx="535.5" cy="359.9" r="1.2"/>
+        <circle class="hc-dot" style="--i:42;--sx:322px;--sy:-174px;--mx:-3px;--my:49px" cx="503.2" cy="340.0" r="1.6"/>
+        <circle class="hc-dot" style="--i:43;--sx:178px;--sy:-348px;--mx:91px;--my:114px" cx="472.8" cy="322.4" r="1.6"/>
+        <circle class="hc-dot" style="--i:44;--sx:205px;--sy:187px;--mx:10px;--my:-116px" cx="451.9" cy="310.5" r="1.4"/>
+        <circle class="hc-dot" style="--i:45;--sx:80px;--sy:-405px;--mx:78px;--my:84px" cx="415.7" cy="289.7" r="1.2"/>
+        <circle class="hc-dot" style="--i:46;--sx:201px;--sy:322px;--mx:65px;--my:-90px" cx="401.4" cy="281.3" r="1.6"/>
+        <circle class="hc-dot" style="--i:47;--sx:475px;--sy:165px;--mx:15px;--my:22px" cx="386.7" cy="272.4" r="1.4"/>
+        <circle class="hc-dot" style="--i:48;--sx:60px;--sy:-235px;--mx:23px;--my:-106px" cx="362.8" cy="254.8" r="1.2"/>
+        <circle class="hc-dot" style="--i:49;--sx:93px;--sy:204px;--mx:-95px;--my:9px" cx="346.2" cy="234.5" r="1.4"/>
+        <circle class="hc-dot" style="--i:50;--sx:-504px;--sy:-175px;--mx:113px;--my:-104px" cx="340.9" cy="211.6" r="1.4"/>
+        <circle class="hc-dot hc-dot--star" style="--i:51;--sx:-288px;--sy:476px;--mx:35px;--my:11px" cx="651.3" cy="335.5" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:52;--sx:110px;--sy:283px;--mx:10px;--my:16px" cx="649.2" cy="280.4" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:53;--sx:156px;--sy:-352px;--mx:-57px;--my:58px" cx="609.9" cy="182.7" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:54;--sx:-584px;--sy:-73px;--mx:117px;--my:-54px" cx="531.9" cy="158.9" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:55;--sx:528px;--sy:-237px;--mx:-69px;--my:95px" cx="576.4" cy="150.9" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:56;--sx:-385px;--sy:112px;--mx:-20px;--my:-7px" cx="644.2" cy="81.9" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:57;--sx:-205px;--sy:396px;--mx:-11px;--my:-102px" cx="652.8" cy="42.4" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:58;--sx:84px;--sy:299px;--mx:-89px;--my:109px" cx="656.0" cy="67.1" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:59;--sx:104px;--sy:-516px;--mx:44px;--my:49px" cx="749.5" cy="155.8" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:60;--sx:-228px;--sy:216px;--mx:-85px;--my:-1px" cx="770.7" cy="158.4" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:61;--sx:118px;--sy:518px;--mx:-19px;--my:106px" cx="716.5" cy="170.1" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:62;--sx:-634px;--sy:43px;--mx:93px;--my:-63px" cx="656.8" cy="253.4" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:63;--sx:218px;--sy:298px;--mx:11px;--my:-17px" cx="652.5" cy="332.1" r="2.1"/>
+        <circle class="hc-dot hc-dot--star" style="--i:64;--sx:-169px;--sy:229px;--mx:-39px;--my:-97px" cx="651.9" cy="158" r="1.5"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:65" cx="769" cy="-305" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:66" cx="490" cy="225" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:67" cx="-400" cy="88" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:68" cx="606" cy="315" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:69" cx="-323" cy="911" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:70" cx="879" cy="894" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:71" cx="-256" cy="5" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:72" cx="-364" cy="652" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:73" cx="19" cy="-167" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:74" cx="271" cy="818" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:75" cx="930" cy="-4" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:76" cx="-182" cy="828" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:77" cx="517" cy="553" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:78" cx="-281" cy="-258" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:79" cx="712" cy="206" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:80" cx="623" cy="680" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:81" cx="-291" cy="749" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:82" cx="323" cy="97" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:83" cx="488" cy="838" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:84" cx="445" cy="-30" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:85" cx="-248" cy="-127" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:86" cx="-346" cy="-76" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:87" cx="88" cy="54" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:88" cx="831" cy="35" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:89" cx="400" cy="-106" r="1.2"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:90" cx="146" cy="-307" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:91" cx="-14" cy="-311" r="1.0"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:92" cx="787" cy="364" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:93" cx="-116" cy="268" r="0.8"/>
+        <circle class="hc-dot hc-dot--sky" style="--i:94" cx="1122" cy="-196" r="0.8"/>
       </svg>
       <p class="hero__kicker mono"><span class="tick"></span> ESTÚDIO DE DESIGN · EST. 2019 · ÓRBITA TERRESTRE</p>
       <h1 class="hero__title">

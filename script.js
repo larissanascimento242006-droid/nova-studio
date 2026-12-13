@@ -222,8 +222,9 @@
   }, { threshold: 0.5 });
   counters.forEach(c => cio.observe(c));
 
-  /* ---------- Tilt 3D nos cards ---------- */
-  document.querySelectorAll("[data-tilt]").forEach(card => {
+  /* ---------- Tilt 3D nos cards (só com mouse) ---------- */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer) document.querySelectorAll("[data-tilt]").forEach(card => {
     card.addEventListener("mousemove", e => {
       if (prefersReduced) return;
       const rect = card.getBoundingClientRect();
@@ -238,8 +239,8 @@
     });
   });
 
-  /* ---------- Magnetic buttons ---------- */
-  document.querySelectorAll("[data-magnetic]").forEach(el => {
+  /* ---------- Magnetic buttons (só com mouse) ---------- */
+  if (finePointer) document.querySelectorAll("[data-magnetic]").forEach(el => {
     el.addEventListener("mousemove", e => {
       if (prefersReduced) return;
       const rect = el.getBoundingClientRect();

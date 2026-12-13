@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar um projeto — NOVA STUDIO</title>
+  <meta name="description" content="Briefing da NOVA STUDIO — conte o que você está construindo e receba uma proposta em até 48h terrestres." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=25" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+</head>
+<body>
+
+  <header class="header subpage-header">
+    <a href="/" class="header__logo" aria-label="NOVA STUDIO — voltar ao início">
+      <img class="brand-mark" src="../assets/simbolo.png" alt="" width="2074" height="1581" />
+      <span class="brand-text">
+        <span class="brand-name">NOV<span class="a-flip">V</span><em>STUDIO</em></span>
+        <span class="brand-tag">CRIATIVIDADE SEM LIMITES</span>
+      </span>
+    </a>
+    <a href="/" class="btn btn--ghost btn--small"><span>&#8592; Voltar ao site</span></a>
+  </header>
+
+  <main class="subpage-main">
+<!-- ============ CONTATO ============ -->
+    <section class="section section--contact" id="contato">
+      <div class="contact">
+        <p class="section__tag mono">NOVA / 05 — PEDIDOS</p>
+        <h2 class="contact__title">Sua marca está pronta<br />para <em>existir</em>?</h2>
+        <p class="contact__sub">Conte o que você está construindo. Respondemos em até 48h terrestres.</p>
+        <form class="wiz" id="contactForm" novalidate data-endpoint="https://formspree.io/f/xnpvdqol">
+          <div class="wiz__head mono">
+            <span id="wizStepLabel">ETAPA 01 / 05</span>
+            <span id="wizPct">20%</span>
+          </div>
+          <div class="wiz__bar" aria-hidden="true"><span id="wizBar" style="width:20%"></span></div>
+
+          <!-- Etapa 01 — Áreas e serviços -->
+          <section class="wiz__panel is-active" data-step="1">
+            <h3 class="wiz__q">O que você deseja desenvolver?</h3>
+            <p class="wiz__label mono">ÁREAS *</p>
+            <div class="chips" data-multi id="areasChips">
+              <button type="button" class="chip" data-sub="subBranding">Branding</button>
+              <button type="button" class="chip" data-sub="subSocial">Social</button>
+              <button type="button" class="chip" data-sub="subCreative">Creative</button>
+              <button type="button" class="chip">Projeto personalizado</button>
+              <button type="button" class="chip">Ainda não tenho certeza</button>
+            </div>
+            <div class="chips-sub" id="subBranding" hidden>
+              <p class="wiz__label mono">SERVIÇOS DE BRANDING</p>
+              <div class="chips" data-multi>
+                <button type="button" class="chip">Logotipo</button>
+                <button type="button" class="chip">Identidade visual completa</button>
+                <button type="button" class="chip">Redesign</button>
+                <button type="button" class="chip">Manual de marca</button>
+                <button type="button" class="chip">Aplicações de marca</button>
+              </div>
+            </div>
+            <div class="chips-sub" id="subSocial" hidden>
+              <p class="wiz__label mono">SERVIÇOS DE SOCIAL</p>
+              <div class="chips" data-multi>
+                <button type="button" class="chip">Artes para feed</button>
+                <button type="button" class="chip">Stories</button>
+                <button type="button" class="chip">Carrosséis</button>
+                <button type="button" class="chip">Criativos publicitários</button>
+                <button type="button" class="chip">Pacote mensal de conteúdo</button>
+              </div>
+            </div>
+            <div class="chips-sub" id="subCreative" hidden>
+              <p class="wiz__label mono">SERVIÇOS DE CREATIVE</p>
+              <div class="chips" data-multi>
+                <button type="button" class="chip">Cardápio</button>
+                <button type="button" class="chip">Banner</button>
+                <button type="button" class="chip">Campanha publicitária</button>
+                <button type="button" class="chip">Material promocional</button>
+                <button type="button" class="chip">Design editorial</button>
+                <button type="button" class="chip">Outro</button>
+              </div>
+            </div>
+            <p class="wiz__err mono" data-err hidden></p>
+          </section>
+
+          <!-- Etapa 02 — Sobre a marca -->
+          <section class="wiz__panel" data-step="2">
+            <h3 class="wiz__q">Sobre a sua marca</h3>
+            <div class="wiz__grid">
+              <div class="field">
+                <label class="mono" for="w-brand">NOME DA EMPRESA OU MARCA *</label>
+                <input id="w-brand" type="text" placeholder="Ex.: Café Aurora" />
+              </div>
+              <div class="field">
+                <label class="mono" for="w-segment">RAMO DE ATUAÇÃO</label>
+                <input id="w-segment" type="text" placeholder="Ex.: cafeteria, loja de roupas…" />
+              </div>
+              <div class="field field--full">
+                <label class="mono" for="w-insta">INSTAGRAM OU SITE</label>
+                <input id="w-insta" type="text" placeholder="@suamarca ou suamarca.com.br" />
+              </div>
+              <div class="field field--full">
+                <label class="mono" for="w-desc">BREVE DESCRIÇÃO DA EMPRESA</label>
+                <textarea id="w-desc" rows="3" placeholder="O que a sua marca faz e o que ela tem de especial?"></textarea>
+              </div>
+              <div class="field field--full">
+                <label class="mono" for="w-public">PÚBLICO-ALVO</label>
+                <input id="w-public" type="text" placeholder="Para quem você vende? Ex.: jovens adultos que amam café" />
+              </div>
+            </div>
+            <p class="wiz__label mono">OBJETIVO PRINCIPAL *</p>
+            <div class="chips" data-single id="goalChips">
+              <button type="button" class="chip">Atrair novos clientes</button>
+              <button type="button" class="chip">Professionalizar a marca</button>
+              <button type="button" class="chip">Lançar ou reposicionar</button>
+              <button type="button" class="chip">Crescer nas redes</button>
+              <button type="button" class="chip" data-other="wGoalOther">Outro</button>
+            </div>
+            <div class="chips-sub" id="wGoalOther" hidden>
+              <div class="field field--full">
+                <input id="w-goal-input" type="text" placeholder="Conte qual é o objetivo…" aria-label="Outro objetivo" />
+              </div>
+            </div>
+            <p class="wiz__label mono">JÁ POSSUI IDENTIDADE VISUAL? *</p>
+            <div class="chips" data-single id="idChips">
+              <button type="button" class="chip">Sim</button>
+              <button type="button" class="chip">Não</button>
+              <button type="button" class="chip">Parcialmente</button>
+              <button type="button" class="chip">Gostaria de renovar a minha</button>
+            </div>
+            <p class="wiz__err mono" data-err hidden></p>
+          </section>
+
+          <!-- Etapa 03 — Sobre o projeto -->
+          <section class="wiz__panel" data-step="3">
+            <h3 class="wiz__q">Sobre o projeto</h3>
+            <p class="wiz__hint mono">TUDO AQUI É OPCIONAL — MAS QUANTO MAIS DETALHES, MELHOR A PROPOSTA</p>
+            <p class="wiz__label mono">TIPO DE PROJETO</p>
+            <div class="chips" data-single>
+              <button type="button" class="chip">Marca nova (do zero)</button>
+              <button type="button" class="chip">Renovação do que já existe</button>
+              <button type="button" class="chip">Peças avulsas</button>
+              <button type="button" class="chip">Parceria contínua</button>
+            </div>
+            <p class="wiz__label mono">QUANTIDADE APROXIMADA DE MATERIAIS</p>
+            <div class="chips" data-single>
+              <button type="button" class="chip">1 a 3</button>
+              <button type="button" class="chip">4 a 10</button>
+              <button type="button" class="chip">11 a 30</button>
+              <button type="button" class="chip">30 ou mais</button>
+              <button type="button" class="chip">Pacote mensal</button>
+            </div>
+            <p class="wiz__label mono">FORMATOS DESEJADOS</p>
+            <div class="chips" data-multi>
+              <button type="button" class="chip">Feed</button>
+              <button type="button" class="chip">Stories</button>
+              <button type="button" class="chip">Impresso</button>
+              <button type="button" class="chip">Digital · web</button>
+              <button type="button" class="chip">Ainda não sei</button>
+            </div>
+            <p class="wiz__label mono">PREFERÊNCIAS ESTÉTICAS</p>
+            <div class="chips" data-multi>
+              <button type="button" class="chip">Minimalista</button>
+              <button type="button" class="chip">Elegante · sóbrio</button>
+              <button type="button" class="chip">Colorido · divertido</button>
+              <button type="button" class="chip">Bold · impactante</button>
+              <button type="button" class="chip">Clássico</button>
+              <button type="button" class="chip">Futurista</button>
+            </div>
+            <div class="wiz__grid">
+              <div class="field field--full">
+                <label class="mono" for="w-refs">REFERÊNCIAS VISUAIS E LINKS</label>
+                <input id="w-refs" type="text" placeholder="Links, Pinterest, marcas que você admira…" />
+              </div>
+              <div class="field field--full">
+                <label class="mono" for="w-colors">CORES OU ELEMENTOS OBRIGATÓRIOS</label>
+                <input id="w-colors" type="text" placeholder="Ex.: manter o azul da marca, usar a foto da fachada…" />
+              </div>
+              <div class="field field--full">
+                <label class="mono" for="w-info">INFORMAÇÕES E OBSERVAÇÕES</label>
+                <textarea id="w-info" rows="3" placeholder="Tudo o que precisa aparecer ou que devemos saber…"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Etapa 04 — Investimento e prazos -->
+          <section class="wiz__panel" data-step="4">
+            <h3 class="wiz__q">Investimento e prazos</h3>
+            <p class="wiz__label mono">QUANDO VOCÊ PRECISA DO PROJETO?</p>
+            <div class="chips" data-single>
+              <button type="button" class="chip">Com urgência (até 2 semanas)</button>
+              <button type="button" class="chip">Em cerca de 1 mês</button>
+              <button type="button" class="chip">Em 2 a 3 meses</button>
+              <button type="button" class="chip">Sem pressa — ainda planejando</button>
+            </div>
+            <p class="wiz__label mono">INVESTIMENTO ESTIMADO</p>
+            <div class="chips" data-single>
+              <button type="button" class="chip">Até R$ 500</button>
+              <button type="button" class="chip">R$ 500 a R$ 1.500</button>
+              <button type="button" class="chip">R$ 1.500 a R$ 5.000</button>
+              <button type="button" class="chip">Acima de R$ 5.000</button>
+              <button type="button" class="chip">Ainda não sei</button>
+            </div>
+            <p class="wiz__label mono">TIPO DE CONTRATAÇÃO</p>
+            <div class="chips" data-single>
+              <button type="button" class="chip">Projeto único</button>
+              <button type="button" class="chip">Pacote mensal</button>
+              <button type="button" class="chip">Parceria contínua</button>
+              <button type="button" class="chip">Ainda não sei</button>
+            </div>
+            <p class="wiz__hint mono">SÃO SÓ ESTIMATIVAS — NADA FECHA AGORA. ✦</p>
+          </section>
+
+          <!-- Etapa 05 — Contato e envio -->
+          <section class="wiz__panel" data-step="5">
+            <h3 class="wiz__q">Onde encontramos você?</h3>
+            <div class="wiz__grid">
+              <div class="field">
+                <label class="mono" for="w-name">NOME DO RESPONSÁVEL *</label>
+                <input id="w-name" type="text" placeholder="Como devemos te chamar?" />
+              </div>
+              <div class="field">
+                <label class="mono" for="w-email">E-MAIL *</label>
+                <input id="w-email" type="email" placeholder="voce@empresa.com" />
+              </div>
+              <div class="field field--full">
+                <label class="mono" for="w-zap">WHATSAPP</label>
+                <input id="w-zap" type="tel" placeholder="(11) 99999-9999" />
+              </div>
+            </div>
+            <p class="wiz__label mono">CANAL PREFERIDO PARA FALARMOS *</p>
+            <div class="chips" data-single id="channelChips">
+              <button type="button" class="chip">E-mail</button>
+              <button type="button" class="chip">WhatsApp</button>
+              <button type="button" class="chip">Instagram</button>
+            </div>
+            <div class="wiz__summary" id="wizSummary" hidden>
+              <p class="wiz__label mono">RESUMO DO BRIEFING</p>
+              <div id="wizSummaryBody"></div>
+            </div>
+            <label class="wiz__privacy">
+              <input type="checkbox" id="w-privacy" />
+              <span>Li a <a href="https://nova-studio-criatividade.nanicosta0610.chatgpt.site/privacidade" target="_blank" rel="noopener">política de privacidade</a>. *</span>
+            </label>
+            <p class="wiz__err mono" data-err hidden></p>
+          </section>
+
+          <div class="wiz__nav">
+            <button type="button" class="btn btn--ghost" id="wizBack" hidden><span>Voltar</span></button>
+            <button type="button" class="btn btn--primary" id="wizNext"><span>Continuar</span></button>
+            <button type="submit" class="btn btn--primary" id="wizSend" hidden data-magnetic><span>Enviar briefing</span></button>
+          </div>
+          <p class="form-status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact__links mono">
+          <a href="mailto:ola@novastudio.design">ola@novastudio.design</a>
+          <a href="tel:+5511999999999">+55 11 99999-9999</a>
+          <span>SÃO PAULO · 23°33′S 46°38′W</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer subpage-footer">
+    <p class="footer__line mono">© 2025 NOVA STUDIO — DESIGN NASCIDO NO ESCURO</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js?v=1"></script>
+  <script src="../pedidos-core.js?v=1"></script>
+</body>
+</html>

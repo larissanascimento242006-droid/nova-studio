@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de pedidos — NOVA STUDIO</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=25" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+</head>
+<body class="admin-page">
+
+  <main class="admin-main">
+
+    <!-- Login -->
+    <section class="auth-card" id="authCard">
+      <p class="section__tag mono">NOVA — ÁREA PRIVADA</p>
+      <h1 class="admin-title">Painel de pedidos</h1>
+      <p class="auth-sub">Acesso exclusivo da equipe NOVA.</p>
+      <form id="authForm" novalidate>
+        <label class="mono" for="authEmail">E-MAIL</label>
+        <input id="authEmail" type="email" autocomplete="email" required />
+        <label class="mono" for="authPass">SENHA</label>
+        <input id="authPass" type="password" autocomplete="current-password" required />
+        <p class="auth-err mono" id="authErr" hidden></p>
+        <button class="btn btn--primary auth-btn" type="submit"><span>Entrar</span></button>
+      </form>
+      <a class="auth-back mono" href="/">← voltar ao site</a>
+    </section>
+
+    <!-- Painel -->
+    <section id="panel" class="admin-panel" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="section__tag mono">NOVA — ÁREA PRIVADA</p>
+          <h1 class="admin-title">Pedidos recebidos</h1>
+        </div>
+        <button class="btn btn--ghost btn--small" id="btnLogout"><span>Sair</span></button>
+      </div>
+
+      <p class="admin-empty mono" id="listStatus" hidden></p>
+      <div class="pedidos-list" id="pedidosList"></div>
+
+      <article class="pedido-detalhe" id="pedidoDetalhe" hidden>
+        <button class="btn btn--ghost btn--small" id="btnVoltar"><span>← Todos os pedidos</span></button>
+        <div id="detalheCorpo"></div>
+        <div class="pedido-acoes">
+          <label class="mono" for="statusSel">ANDAMENTO</label>
+          <select id="statusSel">
+            <option>Novo</option>
+            <option>Em análise</option>
+            <option>Proposta enviada</option>
+            <option>Em produção</option>
+            <option>Concluído</option>
+            <option>Arquivado</option>
+          </select>
+          <label class="mono" for="obsTxt">OBSERVAÇÕES INTERNAS (SÓ A NOVA VÊ)</label>
+          <textarea id="obsTxt" rows="4" placeholder="Anotações privadas sobre este pedido…"></textarea>
+          <p class="auth-err mono" id="saveErr" hidden></p>
+          <p class="auth-ok mono" id="saveOk" hidden></p>
+          <div class="pedido-botoes">
+            <button class="btn btn--primary" id="btnSalvar"><span>Salvar andamento</span></button>
+            <button class="btn btn--ghost" id="btnMd"><span>Exportar .md</span></button>
+            <button class="btn btn--ghost" id="btnPdf"><span>Exportar PDF</span></button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js?v=1"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

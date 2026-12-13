@@ -963,3 +963,95 @@ button.work {
 @media (prefers-reduced-motion: reduce) {
   .wiz__panel.is-active { animation: none; }
 }
+
+/* ---------- Subpáginas (/pedidos, /admin) ---------- */
+.subpage-header {
+  position: static;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem clamp(1.2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid rgba(139,131,230,0.14);
+}
+.subpage-main {
+  min-height: calc(100vh - 200px);
+  padding: 3rem clamp(1.2rem, 5vw, 3.5rem) 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.subpage-footer { position: static; padding: 2rem; text-align: center; }
+
+/* ---------- Painel /admin ---------- */
+.admin-page { min-height: 100vh; }
+.admin-main {
+  min-height: 100vh;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.2rem, 5vw, 3rem);
+}
+.auth-card {
+  max-width: 420px;
+  margin: 8vh auto 0;
+  background: rgba(21,26,50,0.72);
+  border: 1px solid rgba(139,131,230,0.25);
+  border-radius: 1.4rem;
+  padding: 2.4rem 2.2rem;
+}
+.auth-card label, .pedido-acoes label { display: block; margin: 1.1rem 0 0.4rem; color: rgba(203,201,244,0.7); font-size: 0.72rem; letter-spacing: 0.1em; }
+.auth-card input, .pedido-acoes select, .pedido-acoes textarea {
+  width: 100%;
+  background: rgba(13,17,36,0.8);
+  border: 1px solid rgba(139,131,230,0.3);
+  border-radius: 0.7rem;
+  color: var(--lunar);
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+}
+.auth-btn { margin-top: 1.6rem; width: 100%; }
+.auth-sub { color: rgba(203,201,244,0.6); margin-top: 0.4rem; }
+.auth-err { color: #f0a3b8; margin-top: 0.8rem; }
+.auth-ok { color: var(--lavanda); margin-top: 0.8rem; }
+.auth-back { display: inline-block; margin-top: 1.4rem; color: rgba(203,201,244,0.55); }
+.admin-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; margin: 0.4rem 0 0; }
+.admin-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.8rem; }
+.admin-empty { color: rgba(203,201,244,0.6); }
+.pedidos-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.pedido-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.35rem 1rem;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: rgba(21,26,50,0.6);
+  border: 1px solid rgba(139,131,230,0.18);
+  border-radius: 1rem;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.pedido-card:hover { border-color: var(--iris); transform: translateY(-2px); }
+.pedido-card__ref { color: var(--iris); }
+.pedido-card__marca { font-weight: 700; font-family: var(--font-display); }
+.pedido-card__servico { grid-column: 2; color: rgba(203,201,244,0.55); font-size: 0.72rem; }
+.pedido-card__data { grid-row: 1 / span 2; color: rgba(203,201,244,0.45); font-size: 0.72rem; }
+.status-badge { justify-self: end; grid-row: 1; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid rgba(139,131,230,0.4); font-size: 0.68rem; }
+.status-badge[data-status="Novo"] { background: rgba(139,131,230,0.22); }
+.status-badge[data-status="Concluído"], .status-badge[data-status="Arquivado"] { opacity: 0.6; }
+.pedido-detalhe {
+  background: rgba(21,26,50,0.6);
+  border: 1px solid rgba(139,131,230,0.2);
+  border-radius: 1.4rem;
+  padding: 1.8rem clamp(1.2rem, 4vw, 2.2rem);
+}
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.6rem; margin: 1.4rem 0; }
+.campo dd { color: rgba(245,246,248,0.88); line-height: 1.45; word-break: break-word; }
+.pedido-acoes { border-top: 1px solid rgba(139,131,230,0.18); margin-top: 1.6rem; padding-top: 0.6rem; }
+.pedido-botoes { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.4rem; }
+@media (max-width: 640px) {
+  .campos { grid-template-columns: 1fr; }
+  .pedido-card { grid-template-columns: 1fr auto; }
+  .pedido-card__data { grid-row: auto; grid-column: 1 / -1; }
+}

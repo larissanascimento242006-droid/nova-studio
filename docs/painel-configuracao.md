@@ -31,7 +31,7 @@ Pronto: essas duas contas são as únicas que entram no painel.
 
 ## 4. Primeiro acesso
 
-- Endereço do painel: **https://larissanascimento242006-droid.github.io/nova-studio/admin/**
+- Endereço do painel: **https://nova-studio-oficial.github.io/admin/**
 - Entre com o e-mail e a senha criados no passo 3
 - Dica: ao abrir no celular, use "Adicionar à tela de início" para acessar rápido
 

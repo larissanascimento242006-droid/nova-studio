@@ -2,6 +2,15 @@
 (() => {
   "use strict";
 
+  if (!window.supabase || typeof SUPABASE_URL === "undefined") {
+    const el = document.getElementById("authErr");
+    if (el) {
+      el.hidden = false;
+      el.textContent = "Não consegui carregar o sistema de login. Desative bloqueadores (adblock) nesta página e recarregue com Ctrl+F5.";
+    }
+    return;
+  }
+
   const SB = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const $ = (id) => document.getElementById(id);
   const authCard = $("authCard");
@@ -39,8 +48,14 @@
     const email = $("authEmail").value.trim();
     const senha = $("authPass").value;
     if (!email || !senha) { setStatusMsg(err, "Preencha e-mail e senha."); return; }
-    const { error } = await SB.auth.signInWithPassword({ email, password: senha });
-    if (error) { setStatusMsg(err, "E-mail ou senha incorretos."); return; }
+    let resultado;
+    try {
+      resultado = await SB.auth.signInWithPassword({ email, password: senha });
+    } catch (e) {
+      setStatusMsg(err, "Falha de conexão com o servidor de login. Verifique sua internet, desative bloqueadores e tente de novo.");
+      return;
+    }
+    if (resultado.error) { setStatusMsg(err, "E-mail ou senha incorretos."); return; }
     $("authPass").value = "";
     mostrarPainel();
   });

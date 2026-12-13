@@ -394,3 +394,40 @@
     }, 700);
   });
 })();
+
+/* ---------- Portfólio — detalhes dos projetos ---------- */
+(() => {
+  const modal = document.getElementById("workModal");
+  if (!modal) return;
+  const wmImg = document.getElementById("wmImg");
+  const wmMeta = document.getElementById("wmMeta");
+  const wmTitle = document.getElementById("wmTitle");
+  const wmDesc = document.getElementById("wmDesc");
+
+  const open = (card) => {
+    const img = card.querySelector(".work__media img");
+    wmImg.src = img ? img.src : "";
+    wmImg.alt = img ? img.alt : "";
+    wmMeta.textContent = card.querySelector(".work__meta")?.textContent || "";
+    wmTitle.textContent = card.querySelector(".work__name")?.textContent || "";
+    wmDesc.textContent = card.querySelector(".work__desc")?.textContent || "";
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+  };
+  const close = () => {
+    modal.classList.remove("is-open");
+    setTimeout(() => {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }, 280);
+  };
+
+  document.querySelectorAll(".work[data-work]").forEach((card) => {
+    card.addEventListener("click", () => open(card));
+  });
+  modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+})();

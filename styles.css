@@ -713,7 +713,7 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 }
 
 /* ---------- Pedidos — formulário em etapas ---------- */
-.wiz { display: grid; gap: 1.1rem; max-width: 720px; width: 100%; }
+.wiz { display: grid; gap: 1.1rem; max-width: 720px; width: 100%; min-width: 0; }
 .wiz__head {
   display: flex;
   justify-content: space-between;
@@ -758,9 +758,11 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   color: rgba(203,201,244,0.55);
   margin-bottom: 0.3rem;
 }
-.chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.55rem; max-width: 100%; }
 .chip {
   cursor: pointer;
+  white-space: normal;
+  overflow-wrap: break-word;
   background: rgba(13,17,36,0.6);
   border: 1px solid rgba(139,131,230,0.28);
   border-radius: 999px;
@@ -779,10 +781,13 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 .chips-sub { margin-top: 0.2rem; }
 .wiz__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
   margin-top: 0.9rem;
 }
+.wiz .field { min-width: 0; }
+.wiz .field input,
+.wiz .field textarea { width: 100%; min-width: 0; }
 .wiz__grid + .wiz__label { margin-top: 1.15rem; }
 .wiz__err { color: #f0a3a3; font-size: 0.74rem; margin-top: 0.9rem; }
 .wiz__nav {
@@ -792,6 +797,7 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   margin-top: 0.4rem;
 }
 .wiz__summary {
+  min-width: 0;
   background: rgba(13,17,36,0.55);
   border: 1px solid rgba(139,131,230,0.25);
   border-radius: 1rem;
@@ -803,6 +809,7 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   line-height: 1.55;
   color: rgba(245,246,248,0.78);
   margin: 0.32rem 0;
+  overflow-wrap: break-word;
 }
 .wiz__summary strong { color: var(--lavanda); font-weight: 600; }
 .wiz__privacy {
@@ -821,10 +828,11 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   flex: none;
 }
 .wiz__privacy a { color: var(--lavanda); }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .wiz__grid { grid-template-columns: 1fr; }
   .wiz__nav { justify-content: stretch; }
   .wiz__nav .btn { flex: 1; }
+  .wiz__q { font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wiz__panel.is-active { animation: none; }

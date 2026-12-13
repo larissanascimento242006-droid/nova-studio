@@ -42,6 +42,12 @@
     const { error } = await SB.auth.signInWithPassword({ email, password: senha });
     if (error) { setStatusMsg(err, "E-mail ou senha incorretos."); return; }
     $("authPass").value = "";
+    mostrarPainel();
+  });
+
+  SB.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session) mostrarPainel();
+    if (event === "SIGNED_OUT") mostrarLogin();
   });
 
   $("btnLogout").addEventListener("click", async () => {

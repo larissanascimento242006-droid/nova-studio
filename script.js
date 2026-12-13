@@ -256,6 +256,60 @@
   /* ---------- Pedidos — formulário em etapas ---------- */
 })();
 
+/* ---------- Portfólio — faixa com rolagem automática ---------- */
+(() => {
+  const grid = document.querySelector(".work-grid");
+  if (!grid) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = [...grid.children];
+  if (reduced || items.length < 2) return;
+
+  items.forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.classList.add("is-visible");
+    clone.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
+    clone.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+    grid.appendChild(clone);
+  });
+
+  let half = 0;
+  const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+  const measure = () => {
+    half = items.reduce((w, el) => w + el.offsetWidth, 0) + gap * items.length;
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  let holdUntil = 0;
+  let inView = true;
+  const pause = () => { holdUntil = Infinity; };
+  const resume = () => { holdUntil = performance.now() + 2600; };
+  grid.addEventListener("touchstart", pause, { passive: true });
+  grid.addEventListener("touchend", resume, { passive: true });
+  grid.addEventListener("pointerdown", pause);
+  grid.addEventListener("pointerup", resume);
+  grid.addEventListener("mouseenter", pause);
+  grid.addEventListener("mouseleave", resume);
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(grid);
+
+  let acc = 0;
+  const SPEED = 0.22;
+  (function tick() {
+    if (inView && !document.hidden && performance.now() >= holdUntil && half > 0) {
+      acc += SPEED;
+      if (acc >= 1) {
+        const whole = Math.floor(acc);
+        grid.scrollLeft += whole;
+        acc -= whole;
+        if (grid.scrollLeft >= half) grid.scrollLeft -= half;
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
 /* ---------- Portfólio — detalhes dos projetos ---------- */
 (() => {
   const modal = document.getElementById("workModal");

@@ -505,16 +505,35 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 .card__list li::before { content: "✦ "; color: var(--iris); }
 
 /* ---------- Trabalhos ---------- */
-.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.work__note {
+  margin-top: 1rem;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(245,246,248,0.7);
+}
+.work__note strong { color: var(--lavanda); }
+.work-grid {
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 0.4rem;
+}
+.work-grid::-webkit-scrollbar { display: none; }
 .work {
   position: relative;
+  flex: 0 0 clamp(250px, 26vw, 380px);
+  display: flex;
+  flex-direction: column;
   border-radius: 1.4rem;
   overflow: hidden;
   border: 1px solid rgba(139,131,230,0.16);
   background: rgba(21,26,50,0.6);
 }
-.work__media { overflow: hidden; }
-.work__art { width: 100%; height: auto; display: block; transition: filter 0.5s var(--ease-out); }
+.work__media { overflow: hidden; aspect-ratio: 2 / 3; }
+.work__art { width: 100%; height: 100%; display: block; object-fit: cover; transition: filter 0.5s var(--ease-out); }
 .work:hover .work__art { filter: brightness(1.12); }
 .work__info {
   display: flex;
@@ -542,14 +561,15 @@ button.work {
 }
 .work__media img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
+  object-fit: cover;
   transition: filter 0.5s var(--ease-out);
 }
 .work:hover .work__media img,
 .work:focus-visible .work__media img { filter: brightness(1.12); }
-.work--feature { grid-column: 1 / -1; }
-.work--feature .work__media { aspect-ratio: 21 / 10; }
+.work--feature { flex-basis: clamp(290px, 34vw, 480px); }
+.work--feature .work__media { aspect-ratio: 2 / 3; }
 .work--feature .work__media img {
   width: 100%;
   height: 100%;
@@ -557,10 +577,12 @@ button.work {
   object-position: center 32%;
 }
 .work--feature .work__name { font-size: 1.5rem; }
+.work__info { margin-top: auto; }
 .work__hint { color: var(--iris); white-space: nowrap; transition: color 0.3s; }
 .work:hover .work__hint, .work:focus-visible .work__hint { color: var(--lavanda); }
 @media (max-width: 720px) {
-  .work--feature .work__media { aspect-ratio: 4 / 3; }
+  .work { flex-basis: min(74vw, 320px); }
+  .work--feature { flex-basis: min(80vw, 340px); }
   .work__hint { display: none; }
 }
 

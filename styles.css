@@ -562,18 +562,44 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
 }
 .about { max-width: 46rem; margin: 0 auto; color: rgba(245,246,248,0.72); }
 .about strong { color: var(--lavanda); }
-.about__chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.7rem;
-  margin-top: 2.2rem;
-  color: var(--lavanda);
+.about p + p { margin-top: 1.4rem; }
+
+/* ---------- Constelação NS ---------- */
+.section--manifesto { position: relative; }
+.section--manifesto .section__tag,
+.section--manifesto .manifesto,
+.section--manifesto .about { position: relative; z-index: 1; }
+.constellation {
+  position: absolute;
+  top: clamp(4rem, 10vw, 8rem);
+  right: clamp(0rem, 4vw, 5rem);
+  width: clamp(200px, 30vw, 400px);
+  pointer-events: none;
 }
-.about__chips span {
-  border: 1px solid rgba(139,131,230,0.3);
-  border-radius: 999px;
-  padding: 0.5rem 1.1rem;
+.constellation path {
+  fill: none;
+  stroke: rgba(139,131,230,0.4);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 720;
+  stroke-dashoffset: 720;
+  transition: stroke-dashoffset 2.8s var(--ease-out) 0.4s;
+}
+.constellation.is-visible path { stroke-dashoffset: 0; }
+.constellation circle {
+  fill: var(--lavanda);
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+.constellation circle:nth-of-type(3n) { animation-delay: 1.2s; }
+.constellation circle:nth-of-type(3n+1) { animation-delay: 2.1s; }
+.constellation .constellation__deco { fill: var(--iris); }
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@media (max-width: 900px) {
+  .constellation { filter: opacity(0.45); right: -2.5rem; }
 }
 
 /* ---------- Contato ---------- */

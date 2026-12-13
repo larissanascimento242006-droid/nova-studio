@@ -523,6 +523,13 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   padding-bottom: 0.4rem;
 }
 .work-grid::-webkit-scrollbar { display: none; }
+@media (min-width: 721px) {
+  #trabalhos { padding-block: clamp(3rem, 6vw, 5rem); }
+  .work-grid {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+}
 .work {
   position: relative;
   flex: 0 0 clamp(250px, 26vw, 380px);

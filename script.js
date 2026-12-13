@@ -373,21 +373,58 @@
     paint();
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!validate(5)) return;
     const channel = chipsOn(document.getElementById("channelChips")).join(", ");
     const summaryText = document.getElementById("wizSummaryBody").innerText;
-    const body =
-      "Nome: " + val("w-name") + "\n" +
-      "E-mail: " + val("w-email") + "\n" +
-      "WhatsApp: " + (val("w-zap") || "-") + "\n" +
-      "Canal preferido: " + channel + "\n\n" +
-      summaryText;
+    const payload = {
+      data: new Date().toISOString(),
+      nome: val("w-name"),
+      email: val("w-email"),
+      whatsapp: val("w-zap"),
+      canal: channel,
+      marca: val("w-brand"),
+      resumo: summaryText
+    };
+    const endpoint = form.dataset.endpoint || "";
+
+    if (endpoint) {
+      status.style.color = "var(--lavanda)";
+      status.textContent = "⟶ Enviando seu briefing…";
+      btnSend.disabled = true;
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = "✦ Briefing enviado com sucesso! A NOVA entra em contato em breve.";
+        form.reset();
+        step = 1;
+        panels.forEach((p, i) => p.hidden = i !== 0);
+        pct.textContent = "1 / " + totalSteps;
+        bar.style.width = (1 / totalSteps) * 100 + "%";
+        stepLabel.textContent = "Etapa 1 de " + totalSteps;
+      } catch (err) {
+        status.textContent = "✦ Não foi possível enviar agora — tente novamente ou fale com a gente pelo WhatsApp.";
+      } finally {
+        btnSend.disabled = false;
+      }
+      return;
+    }
+
     status.style.color = "var(--lavanda)";
     status.textContent = "⟶ Preparando seu briefing…";
+    const body =
+      "Nome: " + payload.nome + "\n" +
+      "E-mail: " + payload.email + "\n" +
+      "WhatsApp: " + (payload.whatsapp || "-") + "\n" +
+      "Canal preferido: " + payload.canal + "\n\n" +
+      summaryText;
     window.location.href = "mailto:ola@novastudio.design?subject=" +
-      encodeURIComponent("Briefing NOVA STUDIO — " + (val("w-brand") || "Nova marca")) +
+      encodeURIComponent("Briefing NOVA STUDIO — " + (payload.marca || "Nova marca")) +
       "&body=" + encodeURIComponent(body);
     setTimeout(() => {
       status.textContent = "✦ Briefing pronto! Seu e-mail vai abrir com tudo preenchido — é só enviar.";

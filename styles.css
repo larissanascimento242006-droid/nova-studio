@@ -208,13 +208,23 @@ body:not(.is-loaded) .nebula { opacity: 0; }
   align-items: center;
   justify-content: space-between;
   padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
-  transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
   border-bottom: 1px solid transparent;
+  transition: border-color 0.4s;
 }
-.header.is-scrolled {
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(13,17,36,0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.header.is-scrolled::before { opacity: 1; }
+.header.is-scrolled {
   border-bottom-color: rgba(139,131,230,0.14);
 }
 .header__logo {
@@ -245,17 +255,39 @@ body:not(.is-loaded) .nebula { opacity: 0; }
 
 .burger {
   display: none;
-  flex-direction: column;
-  gap: 6px;
+  position: relative;
   background: none;
   border: 0;
   padding: 0.6rem;
   cursor: pointer;
   z-index: 92;
 }
-.burger span { width: 26px; height: 2px; background: var(--lunar); transition: transform 0.35s var(--ease-out), opacity 0.35s; }
-.burger.is-open span:first-child { transform: translateY(4px) rotate(45deg); }
-.burger.is-open span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.burger__icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: var(--lunar);
+  stroke: var(--lunar);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+.burger__icon--close {
+  position: absolute;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+.burger__icon--star {
+  opacity: 1;
+}
+.burger.is-open .burger__icon--star {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+.burger.is-open .burger__icon--close {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
 
 /* ---------- Botões ---------- */
 .btn {

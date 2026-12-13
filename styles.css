@@ -24,7 +24,11 @@
 
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
 
 body {
   background: var(--noite-deep);
@@ -33,6 +37,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -679,6 +684,7 @@ button.work {
 .section--manifesto .section__tag,
 .section--manifesto .manifesto,
 .section--manifesto .about { position: relative; z-index: 1; }
+.section--manifesto { overflow-x: hidden; overflow-x: clip; }
 .constellation {
   position: absolute;
   top: clamp(4rem, 10vw, 8rem);

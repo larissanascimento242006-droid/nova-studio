@@ -469,8 +469,13 @@ body.is-loaded .burst-wrap { opacity: 1; transform: scale(1); }
   max-width: 20ch;
 }
 .section__title em, .contact__title em, .manifesto em {
-  font-style: italic;
-  color: var(--iris);
+  font-style: normal;
+  background: linear-gradient(100deg, var(--iris) 10%, var(--lavanda) 45%, var(--iris) 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flare-slide 5s ease-in-out infinite alternate;
 }
 
 /* ---------- Cards de serviço ---------- */
@@ -805,6 +810,10 @@ button.work {
 }
 .contact__links a { transition: color 0.3s; }
 .contact__links a:hover { color: var(--lavanda); }
+.kicker-hl {
+  color: var(--lavanda);
+  font-weight: 500;
+}
 
 /* ---------- Footer ---------- */
 .footer {

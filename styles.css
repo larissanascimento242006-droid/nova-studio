@@ -1252,3 +1252,30 @@ button.work {
   .pedido-card { grid-template-columns: 1fr auto; }
   .pedido-card__data { grid-row: auto; grid-column: 1 / -1; }
 }
+
+/* ---------- Proteção de conteúdo: seleção e cópia desativadas ---------- */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Painel interno (equipe NOVA) permanece totalmente selecionável */
+.admin-page,
+.admin-page input,
+.admin-page textarea,
+.admin-page select,
+.admin-page * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}

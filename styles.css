@@ -811,8 +811,14 @@ button.work {
 .contact__links a { transition: color 0.3s; }
 .contact__links a:hover { color: var(--lavanda); }
 .kicker-hl {
+  display: inline-block;
+  padding: 0.28em 0.95em 0.32em;
+  border: 1px solid var(--lavanda);
+  border-radius: 999px;
+  background: rgba(203, 201, 244, 0.1);
   color: var(--lavanda);
   font-weight: 500;
+  line-height: 1.4;
 }
 
 /* ---------- Footer ---------- */

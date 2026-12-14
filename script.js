@@ -354,3 +354,22 @@
     if (link && data && data.session) link.hidden = false;
   });
 })();
+
+/* ---------- Marquee: repete o conteúdo até cobrir a tela (loop contínuo) ---------- */
+(() => {
+  const track = document.querySelector(".marquee__track");
+  if (!track) return;
+  const unit = track.firstElementChild;
+  if (!unit) return;
+  const fill = () => {
+    const unitWidth = unit.offsetWidth;
+    if (!unitWidth) return;
+    const perHalf = Math.max(1, Math.ceil((window.innerWidth * 1.2) / unitWidth));
+    const needed = perHalf * 2;
+    while (track.children.length < needed) track.appendChild(unit.cloneNode(true));
+    while (track.children.length > needed) track.lastElementChild.remove();
+  };
+  fill();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);
+  window.addEventListener("resize", fill);
+})();
